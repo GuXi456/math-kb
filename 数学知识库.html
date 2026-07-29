@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>数学知识库</title>
+
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};
+
+
+
+// Search toggle
+
+document.getElementById("searchBtn").addEventListener("click",function(){
+
+var sb=document.getElementById("searchBar");
+
+sb.style.display=sb.style.display=="none"?"block":"none";
+
+if(sb.style.display=="block")document.getElementById("search").focus();
+
+});
+
+
+
+</script>
+
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+
+// Auto-add math tooltips
+
+(function(){
+
+var tips={
+
+"a_{ij}":"第i行第j列的元素",
+
+"\sum_{k=1}":"求和：k从1加到n",
+
+"\prod":"连乘",
+
+"orall":"对任意/对所有的",
+
+"\exists":"存在",
+
+"\in\mathbb{R}":"属于实数集",
+
+"\subset":"包含于（子集）",
+
+"\Rightarrow":"推出/那么",
+
+"\iff":"等价于/当且仅当",
+
+"\{x\mid":"满足条件的所有x",
+
+"C_n^k":"从n个中选k个的组合数",
+
+"n!":"n的阶乘=1×2×…×n",
+
+"arepsilon":"任意小的正数",
+
+"\delta":"依赖于ε的正数",
+
+"	o\infty":"趋近于无穷大",
+
+"\lim":"极限",
+
+"\int_a\^b":"从a到b的定积分",
+
+"rac{dy}{dx}":"y对x的导数",
+
+"\partial":"偏导数",
+
+"A\^T":"矩阵的转置",
+
+"|A|":"矩阵A的行列式",
+
+"\det":"行列式",
+
+"A\^{-1}":"矩阵A的逆",
+
+"r(A)":"矩阵A的秩",
+
+"ec{x}":"向量",
+
+"\lambda":"特征值",
+
+"P(A)":"事件A的概率",
+
+"P(B|A)":"在A发生条件下B的概率",
+
+"X\sim":"X服从某分布",
+
+"E(X)":"X的数学期望（均值）",
+
+"D(X)":"X的方差",
+
+"ar{X}":"样本均值",
+
+"S\^2":"样本方差",
+
+"lpha=0.05":"显著性水平",
+
+"\Phi":"标准正态分布函数",
+
+};
+
+
+
+// Not applied automatically to avoid breaking MathJax.
+
+// Instead, the notation guide at each chapter start serves as reference.
+
+// Users can Ctrl+F to find symbol explanations.
+
+})();
+
+// Search toggle
+
+document.getElementById("searchBtn").addEventListener("click",function(){
+
+var sb=document.getElementById("searchBar");
+
+sb.style.display=sb.style.display=="none"?"block":"none";
+
+if(sb.style.display=="block")document.getElementById("search").focus();
+
+});
+
+
+
+</script>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{height:100%;width:100%;margin:0;padding:0;overflow:hidden}
+
+:root{--bg:#080c14;--card:#111923;--border:#1a2636;--gold:#e8b450;--blue:#55b0e0;--green:#4dc878;--purple:#a070e0;--red:#e86070;--text:#c0c6d0;--dim:#606878;--hi:#f0f2f8}
+
+body{font-family:'Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+
+
+
+.grid-container{display:grid;grid-template-columns:300px minmax(0,1fr);height:100vh;width:100vw;max-width:100vw}
+
+
+
+nav{background:var(--card);border-right:1px solid var(--border);overflow-y:auto;overflow-x:hidden;padding:10px 0;height:100vh}
+
+nav h2{color:var(--gold);font-size:20px;padding:6px 14px;border-bottom:1px solid var(--border);margin-bottom:8px}
+
+nav .course{color:var(--gold);font-size:18px;font-weight:700;letter-spacing:4px;padding:14px 14px 4px}
+
+nav a{display:block;color:var(--text);font-size:13px;text-decoration:none;padding:4px 14px 4px 22px;border-left:2px solid transparent}
+
+nav a:hover,nav a.active{color:var(--hi);border-left-color:var(--gold);background:rgba(255,255,255,.02)}
+
+
+
+main{grid-column:2;overflow-y:auto;overflow-x:hidden;height:100vh;padding:20px 30px 40px 20px;width:auto;min-width:0}
+
+
+
+h1{font-size:32px;color:var(--hi);margin:0 0 6px 0}
+
+h2{font-size:24px;color:var(--gold);margin:28px 0 10px 0;padding-bottom:6px;border-bottom:1px solid var(--border)}
+
+h3{font-size:19px;color:var(--hi);margin:18px 0 6px 0}
+
+.dim{color:var(--dim)}
+
+
+
+.def,.thm,.formula,.link,.example,.note,.tip,.warn{background:var(--card);padding:11px 15px;margin:6px 0;border-radius:0 6px 6px 0;font-size:16px;border-left:4px solid var(--blue);word-wrap:break-word}
+
+.def::before{content:'📖 ' attr(data-label);display:block;font-size:11px;color:var(--blue);letter-spacing:2px;margin-bottom:3px}
+
+.thm{border-left-color:var(--gold)}.thm::before{content:'📐 定理/性质';color:var(--gold)}
+
+.formula{border-left-color:var(--green)}.formula::before{content:'📝 公式';color:var(--green)}
+
+.link{border-left-color:var(--purple);font-size:15px}.link::before{content:'🔗 跨课程关联';color:var(--purple)}
+
+.example{border-left-color:var(--red)}.example::before{content:'💡 例题';color:var(--red)}
+
+.note{border-left-color:#40c8b0;font-size:15px}.note::before{content:'💬 注释';color:#40c8b0}
+
+.tip{border-left-color:#e8b450;font-size:15px}.tip::before{content:'💡 技巧';color:#e8b450}
+
+.warn{border-left-color:#e86070;font-size:15px}.warn::before{content:'⚠️ 注意';color:#e86070}
+
+
+
+.search-bar{position:sticky;top:0;z-index:50;background:var(--bg);padding:0 0 10px 0}
+
+.search-bar input{width:100%;padding:9px 14px;background:var(--card);border:1px solid var(--border);color:var(--hi);font-size:16px;border-radius:8px;outline:none}
+
+.search-bar input:focus{border-color:var(--gold)}
+
+mark{background:rgba(232,180,80,.3);color:var(--hi);padding:1px 3px;border-radius:2px}
+
+
+
+#notationBtn{position:fixed;bottom:16px;left:16px;z-index:9999;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);color:var(--gold);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:bold}
+
+#notationRef{display:none;position:fixed;bottom:58px;left:16px;z-index:9999;max-width:350px;max-height:60vh;text-align:left;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:12px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+
+@media(max-width:700px){.grid-container{grid-template-columns:1fr;grid-template-rows:auto 1fr}nav{height:auto;max-height:130px;border-right:none;border-bottom:1px solid var(--border)}main{height:auto}}
+
+</style>
+
+</style>
+
+</head>
+
+<body>
+
+<div class="grid-container">
+
+
+
+
+
+
+
+
+
+<nav>
+
+  <h2>[数学知识库]</h2>
+
+  <div class="course">高等数学 同济七版</div>
+
+  <a href="#g1">第一章 函数与极限</a>
+
+  <a href="#g1-1">&nbsp;&nbsp;§1 映射与函数</a>
+
+  <a href="#g1-2">&nbsp;&nbsp;§2 数列的极限</a>
+
+  <a href="#g1-3">&nbsp;&nbsp;§3 函数的极限</a>
+
+  <a href="#g1-4">&nbsp;&nbsp;§4 无穷小与无穷大</a>
+
+  <a href="#g1-5">&nbsp;&nbsp;§5 极限运算法则</a>
+
+  <a href="#g1-6">&nbsp;&nbsp;§6 极限存在准则</a>
+
+  <a href="#g1-7">&nbsp;&nbsp;§7 无穷小的比较</a>
+
+  <a href="#g1-8">&nbsp;&nbsp;§8 连续性与间断点</a>
+
+  <a href="#g1-9">&nbsp;&nbsp;§9 连续函数的运算</a>
+
+  <a href="#g1-10">&nbsp;&nbsp;§10 闭区间上连续函数的性质</a>
+
+  <a href="#g2">第二章 导数与微分</a>
+
+  <a href="#g2-1">&nbsp;&nbsp;§1 导数概念</a>
+
+  <a href="#g2-2">&nbsp;&nbsp;§2 函数求导法则</a>
+
+  <a href="#g2-3">&nbsp;&nbsp;§3 高阶导数</a>
+
+  <a href="#g2-4">&nbsp;&nbsp;§4 隐函数与参数方程求导</a>
+
+  <a href="#g2-5">&nbsp;&nbsp;§5 函数的微分</a>
+
+  <a href="#g3">第三章 微分中值定理与导数应用</a>
+
+  <a href="#g3-1">&nbsp;&nbsp;§1 微分中值定理</a>
+
+  <a href="#g3-2">&nbsp;&nbsp;§2 洛必达法则</a>
+
+  <a href="#g3-3">&nbsp;&nbsp;§3 泰勒公式</a>
+
+  <a href="#g3-4">&nbsp;&nbsp;§4 函数单调性与凹凸性</a>
+
+  <a href="#g3-5">&nbsp;&nbsp;§5 函数极值与最值</a>
+
+  <a href="#g3-6">&nbsp;&nbsp;§6 函数图像的描绘</a>
+
+  <a href="#g3-7">&nbsp;&nbsp;§7 曲率</a>
+
+  <a href="#g4">第四章 不定积分</a>
+
+  <a href="#g4-1">&nbsp;&nbsp;§1 不定积分的概念与性质</a>
+
+  <a href="#g4-2">&nbsp;&nbsp;§2 换元积分法</a>
+
+  <a href="#g4-3">&nbsp;&nbsp;§3 分部积分法</a>
+
+  <a href="#g4-4">&nbsp;&nbsp;§4 有理函数的积分</a>
+
+  <a href="#g5">第五章 定积分</a>
+
+  <a href="#g5-1">&nbsp;&nbsp;§1 定积分概念与性质</a>
+
+  <a href="#g5-2">&nbsp;&nbsp;§2 微积分基本公式</a>
+
+  <a href="#g5-3">&nbsp;&nbsp;§3 定积分换元与分部</a>
+
+  <a href="#g5-4">&nbsp;&nbsp;§4 反常积分</a>
+
+  <a href="#g6">第六章 定积分的应用</a>
+
+  <a href="#g6-1">&nbsp;&nbsp;§1 定积分的元素法</a>
+
+  <a href="#g6-2">&nbsp;&nbsp;§2 几何应用</a>
+
+  <a href="#g6-3">&nbsp;&nbsp;§3 物理应用</a>
+
+  <a href="#g7">第七章 微分方程</a>
+
+  <a href="#g7-1">&nbsp;&nbsp;§1 微分方程基本概念</a>
+
+  <a href="#g7-2">&nbsp;&nbsp;§2 可分离变量的微分方程</a>
+
+  <a href="#g7-3">&nbsp;&nbsp;§3 齐次方程</a>
+
+  <a href="#g7-4">&nbsp;&nbsp;§4 一阶线性微分方程</a>
+
+  <a href="#g7-5">&nbsp;&nbsp;§5 可降阶的高阶微分方程</a>
+
+  <a href="#g7-6">&nbsp;&nbsp;§6 高阶线性微分方程</a>
+
+  <a href="#g7-7">&nbsp;&nbsp;§7 常系数齐次线性微分方程</a>
+
+  <a href="#g7-8">&nbsp;&nbsp;§8 常系数非齐次线性微分方程</a>
+
+  <a href="#g8">第八章 空间解析几何与向量代数</a>
+
+  <a href="#g8-1">&nbsp;&nbsp;§1 向量及其线性运算</a>
+
+  <a href="#g8-2">&nbsp;&nbsp;§2 数量积、向量积、混合积</a>
+
+  <a href="#g8-3">&nbsp;&nbsp;§3 平面及其方程</a>
+
+  <a href="#g8-4">&nbsp;&nbsp;§4 空间直线及其方程</a>
+
+  <a href="#g8-5">&nbsp;&nbsp;§5 曲面及其方程</a>
+
+  <a href="#g8-6">&nbsp;&nbsp;§6 空间曲线及其方程</a>
+
+  <a href="#g9">第九章 多元函数微分法及其应用</a>
+
+  <a href="#g9-1">&nbsp;&nbsp;§1 多元函数的基本概念</a>
+
+  <a href="#g9-2">&nbsp;&nbsp;§2 偏导数</a>
+
+  <a href="#g9-3">&nbsp;&nbsp;§3 全微分</a>
+
+  <a href="#g9-4">&nbsp;&nbsp;§4 复合函数求导法则</a>
+
+  <a href="#g9-5">&nbsp;&nbsp;§5 隐函数的求导公式</a>
+
+  <a href="#g9-6">&nbsp;&nbsp;§6 几何应用</a>
+
+  <a href="#g9-7">&nbsp;&nbsp;§7 方向导数与梯度</a>
+
+  <a href="#g9-8">&nbsp;&nbsp;§8 多元函数的极值</a>
+
+  <a href="#g10">第十章 重积分</a>
+
+  <a href="#g10-1">&nbsp;&nbsp;§1 二重积分的概念与性质</a>
+
+  <a href="#g10-2">&nbsp;&nbsp;§2 二重积分的计算法</a>
+
+  <a href="#g10-3">&nbsp;&nbsp;§3 三重积分</a>
+
+  <a href="#g10-4">&nbsp;&nbsp;§4 重积分的应用</a>
+
+  <a href="#g11">第十一章 曲线积分与曲面积分</a>
+
+  <a href="#g11-1">&nbsp;&nbsp;§1 对弧长的曲线积分</a>
+
+  <a href="#g11-2">&nbsp;&nbsp;§2 对坐标的曲线积分</a>
+
+  <a href="#g11-3">&nbsp;&nbsp;§3 格林公式</a>
+
+  <a href="#g11-4">&nbsp;&nbsp;§4 对面积的曲面积分</a>
+
+  <a href="#g11-5">&nbsp;&nbsp;§5 对坐标的曲面积分</a>
+
+  <a href="#g11-6">&nbsp;&nbsp;§6 高斯公式</a>
+
+  <a href="#g11-7">&nbsp;&nbsp;§7 斯托克斯公式</a>
+
+  <a href="#g12">第十二章 无穷级数</a>
+
+  <a href="#g12-1">&nbsp;&nbsp;§1 常数项级数的概念与性质</a>
+
+  <a href="#g12-2">&nbsp;&nbsp;§2 常数项级数的审敛法</a>
+
+  <a href="#g12-3">&nbsp;&nbsp;§3 幂级数</a>
+
+  <a href="#g12-4">&nbsp;&nbsp;§4 函数展开成幂级数</a>
+
+  <a href="#g12-5">&nbsp;&nbsp;§5 傅里叶级数</a>
+
+  <div class="course">线性代数 同济六版</div>
+
+  <a href="#l1">第一章 行列式</a>
+
+  <a href="#l1-1">&nbsp;&nbsp;§1 二阶与三阶行列式</a>
+
+  <a href="#l1-2">&nbsp;&nbsp;§2 全排列及逆序数</a>
+
+  <a href="#l1-3">&nbsp;&nbsp;§3 n阶行列式的定义</a>
+
+  <a href="#l1-4">&nbsp;&nbsp;§4 行列式的性质</a>
+
+  <a href="#l1-5">&nbsp;&nbsp;§5 行列式按行(列)展开</a>
+
+  <a href="#l1-6">&nbsp;&nbsp;§6 克拉默法则</a>
+
+  <a href="#l2">第二章 矩阵及其运算</a>
+
+  <a href="#l2-1">&nbsp;&nbsp;§1 矩阵的概念</a>
+
+  <a href="#l2-2">&nbsp;&nbsp;§2 矩阵的运算</a>
+
+  <a href="#l2-3">&nbsp;&nbsp;§3 逆矩阵</a>
+
+  <a href="#l2-4">&nbsp;&nbsp;§4 矩阵分块法</a>
+
+  <a href="#l3">第三章 矩阵的秩与线性方程组</a>
+
+  <a href="#l3-1">&nbsp;&nbsp;§1 矩阵的秩</a>
+
+  <a href="#l3-2">&nbsp;&nbsp;§2 线性方程组的解</a>
+
+  <a href="#l4">第四章 向量组的线性相关性</a>
+
+  <a href="#l4-1">&nbsp;&nbsp;§1 线性相关与无关</a>
+
+  <a href="#l4-2">&nbsp;&nbsp;§2 极大无关组</a>
+
+  <a href="#l4-3">&nbsp;&nbsp;§3 向量空间</a>
+
+  <a href="#l5">第五章 特征值与特征向量</a>
+
+  <a href="#l5-1">&nbsp;&nbsp;§1 特征值与特征向量</a>
+
+  <a href="#l5-2">&nbsp;&nbsp;§2 相似矩阵与对角化</a>
+
+  <a href="#l5-3">&nbsp;&nbsp;§3 二次型及标准形</a>
+
+  <a href="#l6">第六章 线性空间与线性变换</a>
+
+  <a href="#l6-1">&nbsp;&nbsp;§1 线性空间</a>
+
+  <a href="#l6-2">&nbsp;&nbsp;§2 线性变换</a>
+
+  <div class="course">概率论与数理统计 盛骤五版</div>
+
+  <a href="#p1">第一章 概率论基本概念</a>
+
+  <a href="#p1-1">&nbsp;&nbsp;§1 随机试验与样本空间</a>
+
+  <a href="#p1-2">&nbsp;&nbsp;§2 频率与概率</a>
+
+  <a href="#p1-3">&nbsp;&nbsp;§3 古典概型</a>
+
+  <a href="#p1-4">&nbsp;&nbsp;§4 条件概率</a>
+
+  <a href="#p1-5">&nbsp;&nbsp;§5 独立性</a>
+
+  <a href="#p2">第二章 随机变量及其分布</a>
+
+  <a href="#p2-1">&nbsp;&nbsp;§1 随机变量的概念</a>
+
+  <a href="#p2-2">&nbsp;&nbsp;§2 离散型随机变量</a>
+
+  <a href="#p2-3">&nbsp;&nbsp;§3 分布函数</a>
+
+  <a href="#p2-4">&nbsp;&nbsp;§4 连续型随机变量</a>
+
+  <a href="#p2-5">&nbsp;&nbsp;§5 随机变量函数的分布</a>
+
+  <a href="#p3">第三章 多维随机变量</a>
+
+  <a href="#p3-1">&nbsp;&nbsp;§1 二维随机变量</a>
+
+  <a href="#p3-2">&nbsp;&nbsp;§2 二维连续随机变量</a>
+
+  <a href="#p4">第四章 随机变量的数字特征</a>
+
+  <a href="#p4-1">&nbsp;&nbsp;§1 数学期望</a>
+
+  <a href="#p4-2">&nbsp;&nbsp;§2 方差与标准差</a>
+
+  <a href="#p4-3">&nbsp;&nbsp;§3 协方差与相关系数</a>
+
+  <a href="#p4-4">&nbsp;&nbsp;§4 矩与协方差矩阵</a>
+
+  <a href="#p5">第五章 大数定律与中心极限定理</a>
+
+  <a href="#p5-1">&nbsp;&nbsp;§1 大数定律</a>
+
+  <a href="#p5-2">&nbsp;&nbsp;§2 中心极限定理</a>
+
+  <a href="#p6">第六章 样本及抽样分布</a>
+
+  <a href="#p6-1">&nbsp;&nbsp;§1 统计量与抽样分布</a>
+
+  <a href="#p6-2">&nbsp;&nbsp;§2 三大抽样分布</a>
+
+  <a href="#p7">第七章 参数估计</a>
+
+  <a href="#p7-1">&nbsp;&nbsp;§1 点估计</a>
+
+  <a href="#p7-2">&nbsp;&nbsp;§2 区间估计</a>
+
+  <a href="#p8">第八章 假设检验</a>
+
+  <a href="#p8-1">&nbsp;&nbsp;§1 假设检验的基本概念</a>
+
+  <a href="#p8-2">&nbsp;&nbsp;§2 单个正态总体均值检验</a>
+
+  <a href="#p8-3">&nbsp;&nbsp;§3 两个正态总体检验</a>
+
+  <a href="#p8-4">&nbsp;&nbsp;§4 分布拟合检验</a>
+
+</nav>
+
+
+
+<main>
+
+<div class="search-bar" id="searchBar"><input type="text" id="search" placeholder="搜索知识点... 如：特征值、极限、正态分布" oninput="doSearch()"></div>
+
+
+
+<div id="content">
+
+
+
+<h1>高等数学</h1>
+
+<p style="margin-left:0" class="dim">同济大学数学系 编 · 高等教育出版社 · 第七版（上下册）</p>
+
+
+
+
+
+<!-- ========================= G1 ========================= -->
+
+
+
+
+
+<div class="note" style="border-left-color:#e8b450;margin-bottom:20px">
+
+<b>📝 符号速查（初学者必读）</b><br>
+
+• $a_{ij}$ — 下标表示位置：第i行第j列。$a_{23}$=第2行第3列的元素<br>
+
+• $\sum_{k=1}^{n}$ — 求和符号：k从1加到n。$\sum_{k=1}^{3}k=1+2+3=6$<br>
+
+• $\prod_{k=1}^{n}$ — 连乘符号：k从1乘到n。$\prod_{k=1}^{3}k=1×2×3=6$<br>
+
+• $\forall$ — "对任意"、"对所有的"。$\forall x>0$ 读作"对任意正数x"<br>
+
+• $\exists$ — "存在"。$\exists x>0$ 读作"存在正数x"<br>
+
+• $\in$ — "属于"。$x\in\mathbb{R}$=$x$是实数。$\notin$=不属于<br>
+
+• $\subset$ — "包含于"（子集）。$\mathbb{N}\subset\mathbb{R}$=自然数是实数的子集<br>
+
+• $\Rightarrow$ — "推出"、"那么"。$A\Rightarrow B$=如果A成立则B成立<br>
+
+• $\iff$ — "等价于"、"当且仅当"。$A\iff B$=A和B同时成立或同时不成立<br>
+
+• $\{x\mid P(x)\}$ — 集合表示法："满足条件P(x)的所有x构成的集合"<br>
+
+• $C_n^k$ 或 $\binom{n}{k}$ — 组合数：从n个中选k个的不同选法数<br>
+
+• $n!$ — n的阶乘：$n!=1×2×3×…×n$。如$4!=24$。特别地$0!=1$<br>
+
+• $\varepsilon$ (epsilon) — 希腊字母，常表示"任意小的正数"<br>
+
+• $\delta$ (delta) — 希腊字母，常表示"依赖于ε的某个正数"<br>
+
+• $\xi$ (xi) — 希腊字母，常表示"某个中间点"<br>
+
+• $\to$ — "趋近于"。$x\to 0$=$x$无限接近0。$\infty$=无穷大<br>
+
+• $\lim$ — 极限。$\lim_{x\to a}f(x)$=$x$趋近a时f(x)的极限值<br>
+
+• $\int$ — 积分符号。$\int f(x)dx$=f的原函数族。$\int_a^b$=定积分<br>
+
+• $\frac{dy}{dx}$ — 莱布尼茨导数记法：$y$对$x$的变化率<br>
+
+• $\partial$ — 偏导数符号："偏"。$\frac{\partial f}{\partial x}$=固定其他变量对x求导<br>
+
+• $\nabla$ (nabla) — 梯度算子。$\nabla f$=函数f的梯度向量
+
+</div>
+
+
+
+<h2 id="g1">第一章 函数与极限</h2>
+
+
+
+<h3 id="g1-1">§1 映射与函数</h3>
+
+
+
+<div class="def" data-label="1.1 集合">
+
+具有某种特定性质的事物的总体称为<b>集合</b>。$A\subset B$ 表示 $A$ 是 $B$ 的子集。$A\cup B$ 为并集，$A\cap B$ 为交集，$A\setminus B$ 为差集。$\mathbb{N}$ 自然数，$\mathbb{Z}$ 整数，$\mathbb{Q}$ 有理数，$\mathbb{R}$ 实数。区间表示：$(a,b)=\{x\mid a<x<b\}$ 为开区间；$[a,b]=\{x\mid a\le x\le b\}$ 为闭区间。邻域 $U(a,\delta)=\{x\mid |x-a|<\delta\}$；去心邻域 $\mathring{U}(a,\delta)=\{x\mid 0<|x-a|<\delta\}$。
+
+</div>
+
+
+
+<div class="def" data-label="1.2 映射">
+
+设 $X,Y$ 是两个非空集合。若对每个 $x\in X$，按确定的法则 $f$，存在唯一 $y\in Y$ 与之对应，则称 $f$ 为从 $X$ 到 $Y$ 的<b>映射</b>，记作 $f:X\to Y$。$X$ 为定义域，$R_f=f(X)=\{f(x)\mid x\in X\}$ 为值域。<br>
+
+<b>满射</b>：$R_f=Y$。<b>单射</b>：$x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)$。<b>一一映射（双射）</b>：既满又单。
+
+</div>
+
+
+
+<div class="def" data-label="1.3 函数">
+
+若映射 $f:D\to\mathbb{R}$（$D\subset\mathbb{R}$），则称 $f$ 为定义在 $D$ 上的<b>（一元实）函数</b>，记 $y=f(x),x\in D$。$D$ 为定义域，$R_f=\{f(x)\mid x\in D\}$ 为值域。
+
+</div>
+
+
+
+<div class="formula"><b>六类基本初等函数</b>：<br>
+
+① 常量函数 $y=C$<br>
+
+② 幂函数 $y=x^\mu$（$\mu\in\mathbb{R}$）<br>
+
+③ 指数函数 $y=a^x\;(a>0,a\neq 1)$<br>
+
+④ 对数函数 $y=\log_a x\;(a>0,a\neq 1)$<br>
+
+⑤ 三角函数：$\sin x,\cos x,\tan x,\cot x,\sec x,\csc x$<br>
+
+⑥ 反三角函数：$\arcsin x,\arccos x,\arctan x,\operatorname{arccot} x$
+
+</div>
+
+
+
+<div class="def" data-label="1.4 复合函数与反函数">
+
+设 $y=f(u),u=g(x)$，若 $g(D)\subset D_f$，则 $y=f[g(x)]$ 称为由 $f$ 和 $g$ 构成的<b>复合函数</b>，$u$ 为中间变量。<br>
+
+若 $f:D\to R_f$ 为单射，则存在<b>反函数</b> $f^{-1}:R_f\to D$，满足 $f^{-1}(f(x))=x,\;f(f^{-1}(y))=y$。$y=f(x)$ 与 $y=f^{-1}(x)$ 的图像关于直线 $y=x$ 对称。
+
+</div>
+
+
+
+<div class="def" data-label="1.5 函数的几种特性">
+
+<b>有界性</b>：若 $\exists M>0$ 使 $\forall x\in D$ 有 $|f(x)|\le M$，则称 $f$ 在 $D$ 上有界。<br>
+
+<b>单调性</b>：$x_1<x_2\Rightarrow f(x_1)\le f(x_2)$ 为单调递增；$f(x_1)<f(x_2)$ 为严格单调递增。类似定义单调递减。<br>
+
+<b>奇偶性</b>：$f(-x)=f(x)$（偶）；$f(-x)=-f(x)$（奇）。偶函数图像关于 $y$ 轴对称；奇函数图像关于原点对称。<br>
+
+<b>周期性</b>：若 $\exists T>0$ 使 $f(x+T)=f(x)$（$\forall x\in D$），则 $f$ 以 $T$ 为周期。通常最小正周期称为<b>周期</b>。
+
+</div>
+
+
+
+<div class="example"><b>例1</b> 判断 $f(x)=\ln(x+\sqrt{1+x^2})$ 的奇偶性。<br><b>解</b>：$f(-x)=\ln(-x+\sqrt{1+x^2})=\ln\frac{1}{x+\sqrt{1+x^2}}=-\ln(x+\sqrt{1+x^2})=-f(x)$，故 $f$ 为奇函数。</div>
+
+
+
+<h3 id="g1-2">§2 数列的极限</h3>
+
+<div class="note"><b>ε-N 语言的核心思想</b>：无论多么小的 ε，总存在一个序号 N 之后的所有项都落在 A 的 ε 邻域内。这本质上是说"数列最终无限接近 A"。N 依赖于 ε，通常可取 $N=[\frac{1}{\varepsilon}]+1$ 等形式。</div>
+
+<div class="tip"><b>证题套路</b>：①任意给 ε>0；②找 N 使 n>N 时 |x_n-A|<ε；③一般将 |x_n-A| 放大为一个较简单的趋于 0 的表达式。|x_n-A|<…<ε 然后解出 N。</div>
+
+
+
+<div class="def" data-label="2.1 数列极限的定义">
+
+设 $\{x_n\}$ 为数列，$a$ 为常数。若 $\forall\varepsilon>0$，$\exists N\in\mathbb{N}^+$，当 $n>N$ 时恒有 $|x_n-a|<\varepsilon$，则称数列 $\{x_n\}$ <b>收敛于</b> $a$（$a$ 为极限），记作 $\lim_{n\to\infty}x_n=a$。否则称 $\{x_n\}$ <b>发散</b>。
+
+</div>
+
+
+
+<div class="thm"><b>收敛数列的性质</b>：<br>
+
+① <b>唯一性</b>：收敛数列的极限唯一。<br>
+
+② <b>有界性</b>：收敛数列必有界。反之不一定成立（有界数列不一定收敛，如 $x_n=(-1)^n$）。<br>
+
+③ <b>保号性</b>：若 $\lim x_n=a>0$（或 $<0$），则存在 $N$ 使 $n>N$ 时 $x_n>0$（或 $<0$）。<br>
+
+④ <b>保不等式性</b>：若 $\lim x_n=a,\lim y_n=b$ 且 $a<b$，则 $\exists N$ 使 $n>N$ 时 $x_n<y_n$。<br>
+
+⑤ <b>夹逼准则</b>：若 $y_n\le x_n\le z_n$（$n>N_0$），且 $\lim y_n=\lim z_n=a$，则 $\lim x_n=a$。<br>
+
+⑥ <b>单调有界准则</b>：单调有界数列必收敛。
+
+</div>
+
+
+
+<div class="example"><b>例2</b> 证明 $\lim_{n\to\infty}\frac{n}{n+1}=1$。<br><b>证</b>：$\forall\varepsilon>0$，要使 $|\frac{n}{n+1}-1|=\frac{1}{n+1}<\varepsilon$，只需 $n>\frac{1}{\varepsilon}-1$。取 $N=[\frac{1}{\varepsilon}]$，当 $n>N$ 时上述不等式成立，故 $\lim_{n\to\infty}\frac{n}{n+1}=1$。</div>
+
+
+
+<div class="example"><b>例3</b> 求 $\lim_{n\to\infty}\sqrt[n]{n}$。<br><b>解</b>：令 $x_n=\sqrt[n]{n}-1\ge 0$，则 $(1+x_n)^n=n$。由二项式展开 $\ge 1+\frac{n(n-1)}{2}x_n^2$，可得 $x_n\le\sqrt{\frac{2}{n}}$。由夹逼准则，$\lim x_n=0$，故 $\lim\sqrt[n]{n}=1$。</div>
+
+
+
+<h3 id="g1-3">§3 函数的极限</h3>
+
+
+
+<div class="def" data-label="3.1 $x\to x_0$ 时函数的极限">
+
+设 $f(x)$ 在 $x_0$ 的某去心邻域内有定义。若 $\forall\varepsilon>0$，$\exists\delta>0$，当 $0<|x-x_0|<\delta$ 时，恒有 $|f(x)-A|<\varepsilon$，则称 $A$ 为 $f(x)$ 当 $x\to x_0$ 时的<b>极限</b>，记 $\lim_{x\to x_0}f(x)=A$。
+
+</div>
+
+
+
+<div class="def" data-label="3.2 左右极限">
+
+左极限：$f(x_0^-)=\lim_{x\to x_0^-}f(x)$（$x<x_0$）。右极限：$f(x_0^+)=\lim_{x\to x_0^+}f(x)$（$x>x_0$）。<br>
+
+$\lim_{x\to x_0}f(x)=A\iff f(x_0^-)=f(x_0^+)=A$。
+
+</div>
+
+
+
+<div class="def" data-label="3.3 $x\to\infty$ 时函数的极限">
+
+$\lim_{x\to\infty}f(x)=A$：$\forall\varepsilon>0$，$\exists X>0$，当 $|x|>X$ 时恒有 $|f(x)-A|<\varepsilon$。<br>
+
+类似可定义 $\lim_{x\to+\infty}f(x)=A$（$x>X$）和 $\lim_{x\to-\infty}f(x)=A$（$x<-X$）。
+
+</div>
+
+
+
+<div class="example"><b>例4</b> 讨论 $f(x)=\frac{|x|}{x}$ 在 $x\to 0$ 时的极限。<br><b>解</b>：$f(0^+)=\lim_{x\to 0^+}\frac{x}{x}=1$，$f(0^-)=\lim_{x\to 0^-}\frac{-x}{x}=-1$。左右极限不等，故 $\lim_{x\to 0}f(x)$ 不存在。</div>
+
+
+
+<h3 id="g1-4">§4 无穷小与无穷大</h3>
+
+
+
+<div class="def" data-label="4.1 无穷小">
+
+若 $\lim f(x)=0$（自变量同一变化过程中），则称 $f(x)$ 为<b>无穷小量</b>。常以 $\alpha,\beta,\gamma$ 表示无穷小。<br>
+
+<b>定理</b>：$\lim f(x)=A\iff f(x)=A+\alpha$，其中 $\alpha$ 为无穷小。此乃极限与无穷小的基本关系。
+
+</div>
+
+
+
+<div class="thm"><b>无穷小的运算性质</b>：<br>
+
+有限个无穷小的和仍为无穷小。<br>
+
+有界函数与无穷小的乘积为无穷小（<b>推论</b>：常数与无穷小的乘积为无穷小；有限个无穷小的乘积为无穷小）。</div>
+
+
+
+<div class="def" data-label="4.2 无穷大">
+
+若 $\forall M>0$，$\exists\delta>0$（或 $\exists X>0$），使得当 $0<|x-x_0|<\delta$（或 $|x|>X$）时，$|f(x)|>M$，则称 $f(x)$ 为<b>无穷大量</b>，记 $\lim f(x)=\infty$。类似定义正无穷大（$+\infty$）和负无穷大（$-\infty$）。<br>
+
+<b>注意</b>：无穷大是极限不存在的一种情况。无穷大与无穷小互为倒数关系。
+
+</div>
+
+
+
+<div class="example"><b>例5</b> 求 $\lim_{x\to 0}x\sin\frac{1}{x}$。<br><b>解</b>：$|\sin\frac{1}{x}|\le 1$ 为有界函数，$x\to 0$ 为无穷小。有界函数与无穷小之积为无穷小，故极限为 $0$。</div>
+
+
+
+<h3 id="g1-5">§5 极限运算法则</h3>
+
+
+
+<div class="thm">若 $\lim f(x)=A$，$\lim g(x)=B$，则：<br>
+
+① $\lim[f(x)\pm g(x)]=A\pm B$<br>
+
+② $\lim[f(x)\cdot g(x)]=A\cdot B$<br>
+
+③ $\lim\frac{f(x)}{g(x)}=\frac{A}{B}$（$B\neq 0$）<br>
+
+④ $\lim[cf(x)]=cA$（$c$ 为常数）<br>
+
+⑤ $\lim[f(x)]^n=A^n$（$n\in\mathbb{N}^+$）<br>
+
+⑥ $\lim\sqrt[n]{f(x)}=\sqrt[n]{A}$（$n\in\mathbb{N}^+,A>0$ 时）<br>
+
+⑦ 若 $\varphi(x)\le f(x)\le\psi(x)$ 且 $\lim\varphi=\lim\psi=A$，则 $\lim f=A$
+
+</div>
+
+
+
+<div class="example"><b>例6</b> 求 $\lim_{x\to 2}\frac{x^2-4}{x-2}$。<br><b>解</b>：$\frac{x^2-4}{x-2}=x+2$（$x\neq 2$），故 $\lim_{x\to 2}\frac{x^2-4}{x-2}=\lim_{x\to 2}(x+2)=4$。</div>
+
+
+
+<h3 id="g1-6">§6 极限存在准则
+
+<div class="note"><b>两个重要极限的记忆法</b>：① sinx/x → "三角函数除以自身角度"，极限为 1；② (1+1/x)^x → "1 加无穷小的无穷大次幂"，极限为 e。都是 0/0 和 1^∞ 型的经典代表。</div>
+
+<div class="warn"><b>常见错误</b>：lim(1+1/x)^x 不是"1 的任何次幂等于 1"！1^∞ 是未定式，极限可能是 e 也可以是其他值。必须严格用对数变换或重要极限公式处理。</div> · 两个重要极限</h3>
+
+
+
+<div class="thm"><b>准则 I（夹逼准则）</b>：若 $g(x)\le f(x)\le h(x)$ 且 $\lim g=\lim h=A$，则 $\lim f=A$。<br>
+
+<b>准则 II（单调有界准则）</b>：单调有界数列必有极限。<br>
+
+<b>柯西收敛准则</b>：数列 $\{x_n\}$ 收敛 $\iff\forall\varepsilon>0,\exists N$，当 $m,n>N$ 时 $|x_m-x_n|<\varepsilon$。</div>
+
+
+
+<div class="formula"><b>两个重要极限</b>：$$ \lim_{x\to 0}\frac{\sin x}{x}=1 $$ $$ \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^x=e $$</div>
+
+
+
+<div class="link">第二个重要极限 $\lim(1+1/x)^x=e$ 与<b>概率论</b>中泊松分布的推导密切相关：$P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda}$ 中的 $e$ 正是来源于此极限。在<b>微分方程</b>中，$e^x$ 是唯一满足 $y'=y$ 的函数。在<b>金融数学</b>中，连续复利公式 $A=Pe^{rt}$ 也是此极限的推论。</div>
+
+
+
+<div class="example"><b>例7</b> 求 $\lim_{x\to 0}\frac{\tan x}{x}$。<br><b>解</b>：$\frac{\tan x}{x}=\frac{\sin x}{x}\cdot\frac{1}{\cos x}\to 1\times 1=1$（$x\to 0$）。</div>
+
+
+
+<div class="example"><b>例8</b> 求 $\lim_{x\to\infty}\left(1-\frac{1}{x}\right)^x$。<br><b>解</b>：令 $t=-x$，则原式 $=\lim_{t\to-\infty}\left(1+\frac{1}{t}\right)^{-t}=\frac{1}{\lim_{t\to\infty}(1+1/t)^t}=\frac{1}{e}=e^{-1}$。</div>
+
+
+
+<h3 id="g1-7">§7 无穷小的比较</h3>
+
+
+
+<div class="def" data-label="7.1 无穷小的阶">
+
+设 $\alpha,\beta$ 为同一过程中的无穷小（$\beta\neq 0$）：<br>
+
+① 若 $\lim\frac{\beta}{\alpha}=0$，称 $\beta$ 是比 $\alpha$<b>高阶</b>的无穷小，记 $\beta=o(\alpha)$。<br>
+
+② 若 $\lim\frac{\beta}{\alpha}=c\neq 0$，称 $\beta$ 与 $\alpha$ <b>同阶</b>无穷小。<br>
+
+③ 若 $\lim\frac{\beta}{\alpha}=1$，称 $\beta$ 与 $\alpha$ <b>等价</b>无穷小，记 $\alpha\sim\beta$。<br>
+
+④ 若 $\lim\frac{\beta}{\alpha^k}=c\neq 0$（$k>0$），称 $\beta$ 是关于 $\alpha$ 的 <b>$k$ 阶</b>无穷小。<br>
+
+⑤ 若 $\lim\frac{\beta}{\alpha}=\infty$，称 $\beta$ 是比 $\alpha$<b>低阶</b>的无穷小。
+
+</div>
+
+
+
+<div class="formula"><b>常用等价无穷小</b>（$x\to 0$）：<br>
+
+$\sin x\sim x$ &nbsp; $\tan x\sim x$ &nbsp; $\arcsin x\sim x$ &nbsp; $\arctan x\sim x$<br>
+
+$1-\cos x\sim\frac{x^2}{2}$ &nbsp; $\ln(1+x)\sim x$ &nbsp; $e^x-1\sim x$<br>
+
+$(1+x)^\alpha-1\sim\alpha x$（$\alpha\in\mathbb{R}$） &nbsp; $a^x-1\sim x\ln a$
+
+</div>
+
+
+
+<div class="thm"><b>等价无穷小替换定理</b>：若 $\alpha\sim\alpha',\beta\sim\beta'$ 且 $\lim\frac{\beta'}{\alpha'}$ 存在，则 $\lim\frac{\beta}{\alpha}=\lim\frac{\beta'}{\alpha'}$。即求极限时乘积因式可用等价无穷小替换。</div>
+
+
+
+<div class="example"><b>例9</b> 求 $\lim_{x\to 0}\frac{\sin 3x}{\ln(1+2x)}$。<br><b>解</b>：$x\to 0$ 时 $\sin 3x\sim 3x$，$\ln(1+2x)\sim 2x$，故原式 $=\lim_{x\to 0}\frac{3x}{2x}=\frac{3}{2}$。</div>
+
+
+
+<div class="example"><b>例10</b> 求 $\lim_{x\to 0}\frac{e^{x^2}-1}{\cos x-1}$。<br><b>解</b>：$e^{x^2}-1\sim x^2$，$\cos x-1\sim-\frac{x^2}{2}$，故 $\lim\frac{x^2}{-x^2/2}=-2$。</div>
+
+
+
+<h3 id="g1-8">§8 函数的连续性与间断点</h3>
+
+
+
+<div class="def" data-label="8.1 连续性">
+
+函数 $f(x)$ 在 $x_0$ 处<b>连续</b>：$\lim_{x\to x_0}f(x)=f(x_0)$，等价于 $\forall\varepsilon>0,\exists\delta>0$，当 $|x-x_0|<\delta$ 时，$|f(x)-f(x_0)|<\varepsilon$。<br>
+
+等价条件：$\Delta y=f(x_0+\Delta x)-f(x_0)\to 0$（$\Delta x\to 0$）。即自变量变化很小时，函数值变化也很小。<br>
+
+<b>左右连续</b>：$f(x_0^-)=f(x_0)$ 为左连续；$f(x_0^+)=f(x_0)$ 为右连续。连续 $\iff$ 左连续且右连续。
+
+</div>
+
+
+
+<div class="def" data-label="8.2 间断点及其分类">
+
+若 $f(x)$ 在 $x_0$ 的某去心邻域内有定义，但在 $x_0$ 处不连续，则 $x_0$ 为 $f(x)$ 的<b>间断点</b>。<br>
+
+<b>第一类间断点</b>：$f(x_0^-)$ 和 $f(x_0^+)$ 均存在。<br>
+
+&nbsp;&nbsp;可去间断点：$f(x_0^-)=f(x_0^+)\neq f(x_0)$<br>
+
+&nbsp;&nbsp;跳跃间断点：$f(x_0^-)\neq f(x_0^+)$<br>
+
+<b>第二类间断点</b>：至少一个单侧极限不存在。<br>
+
+&nbsp;&nbsp;无穷间断点：$\lim f(x)=\infty$<br>
+
+&nbsp;&nbsp;振荡间断点：极限不存在（如 $\sin\frac{1}{x}$ 在 $x=0$）
+
+</div>
+
+
+
+<div class="example"><b>例11</b> 讨论 $f(x)=\begin{cases}x^2,&x\neq1\\ 2,&x=1\end{cases}$ 在 $x=1$ 的连续性。<br><b>解</b>：$\lim_{x\to 1}f(x)=1$，$f(1)=2$，极限值不等于函数值，故 $x=1$ 为可去间断点。</div>
+
+
+
+<h3 id="g1-9">§9 连续函数的运算与初等函数的连续性</h3>
+
+
+
+<div class="thm"><b>连续函数的运算</b>：<br>
+
+① 连续函数的和、差、积、商（分母不为零）仍连续。<br>
+
+② 连续函数的复合函数仍连续：若 $u=g(x)$ 在 $x_0$ 连续，$y=f(u)$ 在 $u_0=g(x_0)$ 连续，则 $f\circ g$ 在 $x_0$ 连续。<br>
+
+③ 严格单调的连续函数必有连续的反函数。<br>
+
+④ <b>基本初等函数在其定义域内连续</b>。<br>
+
+⑤ <b>一切初等函数在其定义区间内连续</b>。（初等函数=基本初等函数经有限次四则运算和复合所得）
+
+</div>
+
+
+
+<div class="example"><b>例12</b> 求 $\lim_{x\to 0}\frac{\ln(1+x)}{x}$。<br><b>解</b>：由连续性，$\lim_{x\to 0}\ln(1+x)^{1/x}=\ln[\lim_{x\to 0}(1+x)^{1/x}]=\ln e=1$。</div>
+
+
+
+<h3 id="g1-10">§10 闭区间上连续函数的性质</h3>
+
+
+
+<div class="thm"><b>有界性与最值定理</b>：设 $f\in C[a,b]$（在闭区间上连续），则<br>
+
+① $f$ 在 $[a,b]$ 上<b>有界</b>。<br>
+
+② $f$ 在 $[a,b]$ 上必能取得<b>最大值</b> $M$ 和<b>最小值</b> $m$。即 $\exists\xi_1,\xi_2\in[a,b]$ 使 $f(\xi_1)=M,f(\xi_2)=m$。</div>
+
+
+
+<div class="thm"><b>零点定理（根的存在定理）</b>：若 $f\in C[a,b]$ 且 $f(a)f(b)<0$，则 $\exists\xi\in(a,b)$ 使 $f(\xi)=0$。即方程 $f(x)=0$ 在 $(a,b)$ 内至少有一实根。</div>
+
+
+
+<div class="thm"><b>介值定理</b>：若 $f\in C[a,b]$，则对介于 $f(a)$ 与 $f(b)$ 之间的任一值 $\mu$，必存在 $\xi\in[a,b]$ 使 $f(\xi)=\mu$。<br>
+
+<b>推论</b>：闭区间上连续函数的值域是一个闭区间 $[m,M]$。</div>
+
+
+
+<div class="link"><b>零点定理的应用</b>：二分法求方程近似根。与<b>线性代数</b>中克拉默法则的判别条件（$|A|\neq 0$ 保证了唯一解）有逻辑上的相似性——都给出了解的存在性和唯一性判据。与<b>概率论</b>中分布函数 $F(x)$ 的连续性和单调性共同保证了分位数的唯一性。</div>
+
+
+
+<div class="example"><b>例13</b> 证明方程 $x^3-3x+1=0$ 在 $(0,1)$ 内至少有一实根。<br><b>证</b>：令 $f(x)=x^3-3x+1$。$f(0)=1>0$，$f(1)=1-3+1=-1<0$，$f\in C[0,1]$。由零点定理，存在 $\xi\in(0,1)$ 使 $f(\xi)=0$。</div>
+
+
+
+<div class="example"><b>例14</b> 证明：若 $f\in C[a,b]$，则存在 $\xi\in[a,b]$ 使 $f(\xi)=\frac{1}{b-a}\int_a^b f(x)dx$（积分中值定理）。<br><b>证</b>：设 $M,m$ 为 $f$ 在 $[a,b]$ 上的最大、最小值，则 $m(b-a)\le\int_a^b f(x)dx\le M(b-a)$。由介值定理，存在 $\xi$ 使 $f(\xi)=\frac{1}{b-a}\int_a^b f(x)dx$。</div>
+
+
+
+<h2 id="g2">第二章 导数与微分</h2>
+
+
+
+<h3 id="g2-1">§1 导数概念</h3>
+
+<div class="tip"><b>导数定义的三种等价形式</b>：f'(x0)=lim_{h→0}[f(x0+h)-f(x0)]/h = lim_{x→x0}[f(x)-f(x0)]/(x-x0) = lim_{Δx→0}Δy/Δx。做题时根据给定条件灵活选用。</div>
+
+<div class="warn"><b>可导必连续，连续不一定可导</b>。经典反例：y=|x| 在 x=0 连续但不可导（尖点）；y=x^{1/3} 在 x=0 连续但导数为无穷大。可导要求"光滑"——没有尖点、没有垂直切线。</div>
+
+
+
+<div class="def" data-label="1.1 导数的定义">
+
+设函数 $y=f(x)$ 在点 $x_0$ 的某邻域内有定义。若极限
+
+$$\lim_{\Delta x\to 0}\frac{\Delta y}{\Delta x}=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}$$
+
+存在，则称 $f(x)$ 在 $x_0$ 处<b>可导</b>，该极限称为 $f(x)$ 在 $x_0$ 处的<b>导数</b>，记作 $f'(x_0)$、$y'|_{x=x_0}$、$\frac{dy}{dx}\big|_{x=x_0}$ 或 $\frac{df}{dx}\big|_{x_0}$。
+
+</div>
+
+
+
+<div class="def" data-label="1.2 导数的几何意义">
+
+$f'(x_0)$ 是曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处切线的斜率。切线方程：$y-f(x_0)=f'(x_0)(x-x_0)$。法线方程：$y-f(x_0)=-\frac{1}{f'(x_0)}(x-x_0)$（$f'(x_0)\neq 0$）。
+
+</div>
+
+
+
+<div class="def" data-label="1.3 导数的物理意义">
+
+若 $s=s(t)$ 为变速直线运动的位移函数，则 $s'(t_0)$ 为 $t_0$ 时刻的<b>瞬时速度</b>。一般地，导数表示函数关于自变量的（瞬时）变化率。
+
+</div>
+
+
+
+<div class="def" data-label="1.4 左右导数">
+
+左导数：$f'_-(x_0)=\lim_{h\to 0^-}\frac{f(x_0+h)-f(x_0)}{h}$。右导数：$f'_+(x_0)=\lim_{h\to 0^+}\frac{f(x_0+h)-f(x_0)}{h}$。<br>
+
+$f(x)$ 在 $x_0$ 处可导 $\iff f'_-(x_0)=f'_+(x_0)$ 且均存在。
+
+</div>
+
+
+
+<div class="thm"><b>可导与连续的关系</b>：可导 $\Rightarrow$ 连续。反之不成立。反例：$f(x)=|x|$ 在 $x=0$ 处连续，但不可导（$f'_-(0)=-1\neq f'_+(0)=1$）。</div>
+
+
+
+<div class="def" data-label="1.5 导函数">
+
+若 $f(x)$ 在区间 $I$ 内每点都可导，则对应关系 $x\mapsto f'(x)$ 定义了 $I$ 上的一个新函数，称为 $f(x)$ 的<b>导函数</b>，记 $f'(x)$、$y'$、$\frac{dy}{dx}$ 等。$f'(x_0)=f'(x)\big|_{x=x_0}$。
+
+</div>
+
+
+
+<div class="example"><b>例1</b> 求 $f(x)=C$（常数）的导数。<br><b>解</b>：$f'(x)=\lim_{h\to 0}\frac{C-C}{h}=0$。即 $(C)'=0$。</div>
+
+
+
+<div class="example"><b>例2</b> 求 $f(x)=x^n$（$n\in\mathbb{N}^+$）的导数。<br><b>解</b>：$f'(x)=\lim_{h\to 0}\frac{(x+h)^n-x^n}{h}=\lim_{h\to 0}\frac{nx^{n-1}h+\binom{n}{2}x^{n-2}h^2+\cdots+h^n}{h}=nx^{n-1}$。</div>
+
+
+
+<div class="example"><b>例3</b> 求 $f(x)=\sin x$ 的导数。<br><b>解</b>：$f'(x)=\lim_{h\to 0}\frac{\sin(x+h)-\sin x}{h}=\lim_{h\to 0}\frac{2\cos(x+\frac{h}{2})\sin\frac{h}{2}}{h}=\cos x$（利用 $\lim_{u\to 0}\frac{\sin u}{u}=1$）。</div>
+
+
+
+<div class="example"><b>例4</b> 求 $f(x)=a^x$（$a>0,a\neq 1$）的导数。<br><b>解</b>：$f'(x)=\lim_{h\to 0}\frac{a^{x+h}-a^x}{h}=a^x\lim_{h\to 0}\frac{a^h-1}{h}=a^x\ln a$。特别地，$(e^x)'=e^x$。</div>
+
+
+
+<h3 id="g2-2">§2 函数的求导法则</h3>
+
+
+
+<div class="thm"><b>四则运算法则</b>：设 $u=u(x),v=v(x)$ 可导，则<br>
+
+① $(u\pm v)'=u'\pm v'$<br>
+
+② $(Cu)'=Cu'$（$C$ 为常数）<br>
+
+③ $(uv)'=u'v+uv'$（乘积法则）<br>
+
+④ $(\frac{u}{v})'=\frac{u'v-uv'}{v^2}$（$v\neq 0$，商法则）
+
+</div>
+
+
+
+<div class="thm"><b>反函数求导法则</b>：若 $x=\varphi(y)$ 在 $I_y$ 内单调可导且 $\varphi'(y)\neq 0$，则其反函数 $y=f(x)$ 在对应区间内可导，且
+
+$$f'(x)=\frac{1}{\varphi'(y)}\Big|_{y=f(x)}\quad\text{即}\quad\frac{dy}{dx}=\frac{1}{\frac{dx}{dy}}$$
+
+</div>
+
+
+
+<div class="thm"><b>复合函数求导法则（链式法则）</b>：若 $u=g(x)$ 在 $x$ 处可导，$y=f(u)$ 在对应 $u$ 处可导，则复合函数 $y=f[g(x)]$ 在 $x$ 处可导，且
+
+$$\frac{dy}{dx}=f'(u)\cdot g'(x)=f'[g(x)]\cdot g'(x)\quad\text{（链式法则）}$$
+
+</div>
+
+
+
+<div class="formula"><b>基本初等函数导数表</b>：<br>
+
+$(C)'=0$ &nbsp;&nbsp; $(x^\mu)'=\mu x^{\mu-1}$ &nbsp;&nbsp; $(\sin x)'=\cos x$ &nbsp;&nbsp; $(\cos x)'=-\sin x$<br>
+
+$(\tan x)'=\sec^2 x$ &nbsp;&nbsp; $(\cot x)'=-\csc^2 x$ &nbsp;&nbsp; $(\sec x)'=\sec x\tan x$ &nbsp;&nbsp; $(\csc x)'=-\csc x\cot x$<br>
+
+$(a^x)'=a^x\ln a$ &nbsp;&nbsp; $(e^x)'=e^x$ &nbsp;&nbsp; $(\log_a x)'=\frac{1}{x\ln a}$ &nbsp;&nbsp; $(\ln x)'=\frac{1}{x}$<br>
+
+$(\arcsin x)'=\frac{1}{\sqrt{1-x^2}}$ &nbsp;&nbsp; $(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}$<br>
+
+$(\arctan x)'=\frac{1}{1+x^2}$ &nbsp;&nbsp; $(\operatorname{arccot} x)'=-\frac{1}{1+x^2}$
+
+</div>
+
+
+
+<div class="example"><b>例5</b> 求 $y=\ln\sin x$ 的导数。<br><b>解</b>：链式法则：$y'=\frac{1}{\sin x}\cdot\cos x=\cot x$。</div>
+
+
+
+<div class="example"><b>例6</b> 求 $y=x^2 e^x$ 的导数。<br><b>解</b>：$(uv)'=u'v+uv'$：$y'=2xe^x+x^2 e^x=xe^x(2+x)$。</div>
+
+
+
+<div class="example"><b>例7</b> 求 $y=\arctan\frac{1}{x}$ 的导数。<br><b>解</b>：$y'=\frac{1}{1+(1/x)^2}\cdot(-\frac{1}{x^2})=-\frac{1}{x^2+1}$。</div>
+
+
+
+<h3 id="g2-3">§3 高阶导数</h3>
+
+
+
+<div class="def" data-label="3.1 高阶导数定义">
+
+函数 $y=f(x)$ 的导数 $y'=f'(x)$ 仍为 $x$ 的函数。若 $f'(x)$ 仍可导，则其导数称为 $f(x)$ 的<b>二阶导数</b>，记 $y''$、$f''(x)$ 或 $\frac{d^2y}{dx^2}$。类似地，三阶导数 $y'''=f'''(x)$，$n$ 阶导数 $y^{(n)}=f^{(n)}(x)$。<br>
+
+二阶及以上的导数统称为<b>高阶导数</b>。
+
+</div>
+
+
+
+<div class="formula"><b>常见函数的高阶导数公式</b>：<br>
+
+$(x^n)^{(n)}=n!$（$n$ 阶）&nbsp;&nbsp; $(e^x)^{(n)}=e^x$<br>
+
+$(\sin x)^{(n)}=\sin(x+\frac{n\pi}{2})$ &nbsp;&nbsp; $(\cos x)^{(n)}=\cos(x+\frac{n\pi}{2})$<br>
+
+$(\ln x)^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n}$
+
+</div>
+
+
+
+<div class="formula"><b>莱布尼茨公式（乘积的高阶导数）</b>：
+
+$$(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(n-k)}v^{(k)}$$
+
+其中 $u^{(0)}=u,v^{(0)}=v$。形式与二项式定理一致。
+
+</div>
+
+
+
+<div class="example"><b>例8</b> 求 $y=x^2 e^x$ 的二阶导数。<br><b>解</b>：$y'=e^x(x^2+2x)$，$y''=e^x(x^2+2x)+e^x(2x+2)=e^x(x^2+4x+2)$。</div>
+
+
+
+<h3 id="g2-4">§4 隐函数及由参数方程所确定的函数的导数</h3>
+
+
+
+<div class="def" data-label="4.1 隐函数求导">
+
+若 $y$ 与 $x$ 的函数关系由方程 $F(x,y)=0$ 确定，则称 $y$ 为 $x$ 的<b>隐函数</b>。求导方法：方程两边同时对 $x$ 求导，将 $y$ 视为 $x$ 的函数（链式法则），然后解出 $y'$。
+
+</div>
+
+
+
+<div class="formula"><b>参数方程求导</b>：若 $\begin{cases}x=\varphi(t)\\y=\psi(t)\end{cases}$，$\varphi,\psi$ 可导且 $\varphi'(t)\neq 0$，则
+
+$$\frac{dy}{dx}=\frac{\psi'(t)}{\varphi'(t)}=\frac{\frac{dy}{dt}}{\frac{dx}{dt}}$$
+
+二阶导数：$\frac{d^2y}{dx^2}=\frac{d}{dt}(\frac{dy}{dx})/\frac{dx}{dt}=\frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{[\varphi'(t)]^3}$
+
+</div>
+
+
+
+<div class="example"><b>例9</b> 求由方程 $x^2+y^2=1$ 确定的隐函数 $y$ 的导数。<br><b>解</b>：两边对 $x$ 求导：$2x+2y\cdot y'=0$，故 $y'=-\frac{x}{y}$（$y\neq 0$）。</div>
+
+
+
+<div class="example"><b>例10</b> 求摆线 $\begin{cases}x=a(t-\sin t)\\y=a(1-\cos t)\end{cases}$ 的 $\frac{dy}{dx}$。<br><b>解</b>：$\frac{dy}{dx}=\frac{a\sin t}{a(1-\cos t)}=\frac{\sin t}{1-\cos t}=\cot\frac{t}{2}$。</div>
+
+
+
+<h3 id="g2-5">§5 函数的微分</h3>
+
+<div class="note"><b>微分 dy 与增量 Δy 的区别</b>：Δy 是曲线的实际增量，dy 是切线的增量。当 dx 很小时两者近似相等——这就是"以直代曲"的思想。微积分之所以强大，正是因为它能把弯曲的问题局部"拉直"来处理。</div>
+
+
+
+<div class="def" data-label="5.1 微分的定义">
+
+设函数 $y=f(x)$ 在点 $x_0$ 的某邻域内有定义。若函数增量 $\Delta y=f(x_0+\Delta x)-f(x_0)$ 可表示为
+
+$$\Delta y=A\Delta x+o(\Delta x)\quad(\Delta x\to 0)$$
+
+其中 $A$ 与 $\Delta x$ 无关，则称 $f(x)$ 在 $x_0$ 处<b>可微</b>，$A\Delta x$ 称为 $f(x)$ 在 $x_0$ 处的<b>微分</b>，记 $dy\big|_{x=x_0}=A\Delta x$。
+
+</div>
+
+
+
+<div class="thm"><b>可微与可导的关系</b>：函数在一点可微 $\iff$ 在该点可导，且 $dy=f'(x_0)dx$（其中 $dx=\Delta x$ 为自变量的微分）。</div>
+
+
+
+<div class="formula"><b>基本微分公式</b>（由 $dy=f'(x)dx$ 即得）：<br>
+
+$d(C)=0$ &nbsp; $d(x^\mu)=\mu x^{\mu-1}dx$ &nbsp; $d(\sin x)=\cos xdx$ &nbsp; $d(e^x)=e^xdx$ &nbsp; $d(\ln x)=\frac{1}{x}dx$</div>
+
+
+
+<div class="thm"><b>一阶微分形式不变性</b>：无论 $u$ 是自变量还是中间变量，总有 $dy=f'(u)du$。这一性质是换元积分法的理论基础。</div>
+
+
+
+<div class="def" data-label="5.2 微分的几何意义">
+
+$dy=f'(x_0)\Delta x$ 是曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处切线纵坐标的增量，而 $\Delta y$ 是曲线纵坐标的实际增量。当 $|\Delta x|$ 很小时，$\Delta y\approx dy$——这是近似计算的基础。</div>
+
+
+
+<div class="formula"><b>近似计算公式</b>：$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$。常用近似式：$\sqrt[n]{1+x}\approx 1+\frac{x}{n}$，$\sin x\approx x$，$e^x\approx 1+x$（$|x|$ 很小时）。</div>
+
+
+
+<div class="example"><b>例11</b> 求 $y=x^3$ 在 $x=2$，$\Delta x=0.01$ 时的微分。<br><b>解</b>：$dy=3x^2dx$，故 $dy|_{x=2}=3\times 4\times 0.01=0.12$。此时 $\Delta y=2.01^3-8=0.120601$，差仅 $0.000601$。</div>
+
+
+
+<div class="example"><b>例12</b> 近似计算 $\sqrt{1.02}$。<br><b>解</b>：由 $\sqrt{1+x}\approx 1+\frac{x}{2}$（$x=0.02$），得 $\sqrt{1.02}\approx 1+0.01=1.01$。精确值 $\sqrt{1.02}\approx 1.00995$，误差约 $5\times 10^{-5}$。</div>
+
+
+
+<div class="link"><b>微分与导数</b>的关系是微积分核心：$dy=f'(x)dx$。在<b>概率论</b>中，连续随机变量的概率元 $f(x)dx$ 本质上就是密度函数的"微分"形式：$P(x<X<x+dx)\approx f(x)dx$。在<b>物理学</b>中，功的微元 $dW=Fdx$ 和<b>线性代数</b>中全微分 $df=\nabla f\cdot d\vec{x}$ 形式上都源于同一思想。</div>
+
+
+
+<h2 id="g3">第三章 微分中值定理与导数的应用</h2>
+
+
+
+<h3 id="g3-1">§1 微分中值定理</h3>
+
+<div class="note"><b>直观理解</b>：如果你从北京开车到上海，全程平均速度100km/h，那么在旅途中一定存在某个时刻，你的瞬时速度恰好等于100km/h。这就是拉格朗日中值定理——"至少有一瞬间，瞬时变化率等于平均变化率"。</div>
+
+<div class="note"><b>三大中值定理的关系</b>：罗尔定理是拉格朗日的特例（f(a)=f(b)）；拉格朗日是柯西的特例（取 g(x)=x）。它们是层层递进的推广关系。证明洛必达法则时需要柯西中值定理。</div>
+
+<div class="tip"><b>中值定理的题眼</b>：题目中有"存在 ξ"通常是中值定理的信号。构造辅助函数是关键：要证 f'(ξ)=g(ξ)，通常构造 F(x)=f(x)-∫g(x)dx。</div>
+
+
+
+<div class="thm"><b>罗尔定理</b>：若 $f\in C[a,b]\cap D(a,b)$ 且 $f(a)=f(b)$，则 $\exists\xi\in(a,b)$ 使 $f'(\xi)=0$。<br>几何意义：端点等高的光滑曲线至少有一处切线水平。</div>
+
+
+
+<div class="thm"><b>拉格朗日中值定理</b>：若 $f\in C[a,b]\cap D(a,b)$，则 $\exists\xi\in(a,b)$ 使 $f' (\xi)=\frac{f(b)-f(a)}{b-a}$。<br>几何：曲线上至少有一点切线平行于两端点连线。物理：$[a,b]$ 内至少有一时刻瞬时速度等于平均速度。</div>
+
+
+
+<div class="thm"><b>柯西中值定理</b>：若 $f,g\in C[a,b]\cap D(a,b)$ 且 $g'(x)\neq 0$，则 $\exists\xi\in(a,b)$ 使 $\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$。</div>
+
+
+
+<div class="example"><b>例1</b> 验证 $f(x)=x^3-x$ 在 $[0,1]$ 上满足罗尔定理条件并求 $\xi$。<br><b>解</b>：$f(0)=0,f(1)=0$。$f'(x)=3x^2-1$，令 $3x^2-1=0$ 得 $x=\frac{1}{\sqrt{3}}\in(0,1)$。故 $\xi=\frac{\sqrt{3}}{3}$。</div>
+
+
+
+<div class="example"><b>例2</b> 证明：$|\arctan a-\arctan b|\le|a-b|$。<br><b>证</b>：由拉格朗日中值定理，$\arctan a-\arctan b=\frac{1}{1+\xi^2}(a-b)$。因 $\frac{1}{1+\xi^2}\le 1$，故结论成立。</div>
+
+
+
+<div class="link">罗尔定理→拉格朗日定理→柯西定理是层层推广。拉格朗日定理是联系函数值变化与导数值的基本桥梁，在<b>概率论</b>证明切比雪夫不等式和<b>数值分析</b>截断误差估计中起关键作用。</div>
+
+
+
+<h3 id="g3-2">§2 洛必达法则</h3>
+
+<div class="note"><b>什么时候用</b>：求极限时遇到0/0或∞/∞的不确定形式，就可以对分子分母分别求导后再算极限。但注意：必须先确认是0/0或∞/∞型，而且求导后的极限要存在。</div>
+
+<div class="thm">设 $f(x),g(x)$ 满足柯西中值定理条件，且 $\lim f(x)=\lim g(x)=0$（或 $\infty$）。若 $\lim\frac{f'(x)}{g'(x)}$ 存在（或为 $\infty$），则 $\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$。适用于 $\frac{0}{0}$ 型和 $\frac{\infty}{\infty}$ 型未定式。</div>
+
+
+
+<div class="example"><b>例3</b> 求 $\lim_{x\to 0}\frac{\sin x-x}{x^3}$。<br><b>解</b>：$\frac{0}{0}$ 型，三次用洛必达得 $\lim\frac{-\cos x}{6}=-\frac{1}{6}$。</div>
+
+<div class="example"><b>例4</b> 求 $\lim_{x\to+\infty}\frac{\ln x}{x}$。<br><b>解</b>：$\frac{\infty}{\infty}$ 型，$\lim\frac{1/x}{1}=0$。</div>
+
+
+
+<h3 id="g3-3">§3 泰勒公式</h3>
+
+<div class="note"><b>泰勒公式的精髓</b>：任何光滑函数都可以用多项式来逼近。一阶泰勒就是"用切线近似曲线"，二阶泰勒加上曲率信息，阶数越高越精确。这就是计算机计算sin、cos、e^x等函数值的数学原理。</div>
+
+<div class="formula">$$f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n+R_n(x)$$
+
+<b>拉格朗日余项</b>：$R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$<br><b>佩亚诺余项</b>：$R_n(x)=o((x-x_0)^n)$（$x\to x_0$）</div>
+
+<div class="example"><b>例5</b> 写出 $f(x)=e^x$ 的 $n$ 阶麦克劳林公式。<br><b>解</b>：$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}+\frac{e^\xi}{(n+1)!}x^{n+1}$。</div>
+
+
+
+<div class="link">泰勒展开在<b>概率论</b>矩母函数的级数表示、<b>机器学习</b>损失函数的二阶近似（牛顿法）中广泛应用。</div>
+
+
+
+<h3 id="g3-4">§4 函数的单调性与曲线的凹凸性</h3>
+
+<div class="thm">$f'(x)>0\Rightarrow$ 严格递增；$f'(x)<0\Rightarrow$ 严格递减。<br>$f''(x)>0\Rightarrow$ 凹（上凹）；$f''(x)<0\Rightarrow$ 凸（下凹）。拐点处 $f''(x_0)=0$ 且 $f''(x)$ 在 $x_0$ 两侧变号。</div>
+
+
+
+<h3 id="g3-5">§5 函数的极值与最大值最小值</h3>
+
+<div class="note"><b>极值 vs 最值</b>：极值是"局部冠军"（在附近最大），最值是"全局冠军"（在整个区间最大）。闭区间连续函数一定存在最值。找最值方法：求所有驻点+不可导点+区间端点处的函数值，取最大和最小。</div>
+
+<div class="thm"><b>必要条件</b>：可导极值点必为驻点（$f'(x_0)=0$）。<br><b>第一充分条件</b>：$f'(x)$ 在 $x_0$ 两侧变号（正→负为极大，负→正为极小）。<br><b>第二充分条件</b>：$f'(x_0)=0$，$f''(x_0)>0$ 极小；$f''(x_0)<0$ 极大。</div>
+
+<div class="example"><b>例6</b> 求 $y=x^3-3x$ 的极值。<br><b>解</b>：$y'=3x^2-3=3(x-1)(x+1)$。驻点 $x=\pm1$。$x=-1$：$y'$ 由正变负→极大值 $y=2$；$x=1$：由负变正→极小值 $y=-2$。</div>
+
+
+
+<div class="link">多元函数极值的Hessian矩阵正定判别是<b>线代</b>二次型理论的应用。最大似然估计中的Fisher信息矩阵类似作用。</div>
+
+
+
+<h3 id="g3-6">§6 函数图形的描绘</h3>
+
+<div class="tip"><b>画函数图像的步骤</b>：①求定义域；②求f'和f''；③求驻点、拐点和渐近线；④列表分析单调区间和凹凸区间；⑤描点连线。提前知道渐近线可以帮你把握函数的"骨架"。</div>
+
+<div class="formula">利用 $f',f''$ 确定单调区间、极值、凹凸区间、拐点、渐近线，综合描绘函数图形。渐近线：水平 $\lim_{x\to\infty}f(x)=c$；垂直 $\lim_{x\to a}f(x)=\infty$；斜 $y=kx+b$ 其中 $k=\lim\frac{f(x)}{x}$，$b=\lim[f(x)-kx]$。</div>
+
+
+
+<h3 id="g3-7">§7 曲率</h3>
+
+<div class="note"><b>曲率是什么？</b>曲率衡量曲线"弯曲"的程度——弯得越厉害，曲率越大。直线曲率=0，半径越小的圆曲率越大(1/R)。高速公路上弯道的曲率决定了安全车速。</div>
+
+<div class="formula">曲率 $K=\frac{|y''|}{(1+y'^2)^{3/2}}$。曲率半径 $\rho=\frac{1}{K}$。圆上任一点 $K=\frac{1}{R}$（$R$ 为半径）。</div>
+
+
+
+<h2 id="g4">第四章 不定积分</h2>
+
+
+
+<h3 id="g4-1">§1 不定积分的概念与性质</h3>
+
+<div class="note"><b>积分是求导的逆运算</b>：已知速度函数求路程→积分。已知边际成本求总成本→积分。不定积分∫f(x)dx就是"谁的导数等于f(x)？"的答案。</div>
+
+<div class="def" data-label="1.1 原函数与不定积分">若 $F'(x)=f(x)$（$\forall x\in I$），称 $F(x)$ 为 $f(x)$ 在区间 $I$ 上的<b>原函数</b>。$f(x)$ 的全体原函数称为 $f(x)$ 的<b>不定积分</b>，记 $\int f(x)dx=F(x)+C$。连续函数必有原函数。</div>
+
+<div class="formula"><b>基本积分表</b>：$\int kdx=kx+C$ &nbsp; $\int x^\mu dx=\frac{x^{\mu+1}}{\mu+1}+C$（$\mu\neq-1$）<br>$\int\frac{1}{x}dx=\ln|x|+C$ &nbsp; $\int e^xdx=e^x+C$ &nbsp; $\int\sin xdx=-\cos x+C$ &nbsp; $\int\cos xdx=\sin x+C$<br>$\int\frac{1}{1+x^2}dx=\arctan x+C$ &nbsp; $\int\frac{1}{\sqrt{1-x^2}}dx=\arcsin x+C$</div>
+
+
+
+<h3 id="g4-2">§2 换元积分法</h3>
+
+<div class="note"><b>换元积分的直觉</b>：就像做菜时"换个单位"——本来按"个"算的改按"斤"算，有时候更容易。第一类换元是"凑微分"（找du），第二类换元是"三角代换"（去根号）。</div>
+
+<div class="tip"><b>凑微分口诀</b>：xdx=1/2·d(x²)，dx/x=d(ln x)，eˣdx=d(eˣ)，sin xdx=-d(cos x)，dx/(1+x²)=d(arctan x)。掌握常见凑微分形式是快速积分的关键。</div>
+
+<div class="warn"><b>第二类换元必须换回原变量</b>：用 x=φ(t) 换元后，不定积分结果要代回 t=φ⁻¹(x) 表示为原变量的函数。定积分中可直接换积分限，无需回代。</div>
+
+<div class="formula"><b>第一类换元（凑微分）</b>：$\int f(\varphi(x))\varphi'(x)dx=\int f(u)du|_{u=\varphi(x)}$<br><b>第二类换元</b>：$\int f(x)dx=\int f(\psi(t))\psi'(t)dt|_{t=\psi^{-1}(x)}$。常用三角换元：$\sqrt{a^2-x^2}$ 令 $x=a\sin t$；$\sqrt{x^2+a^2}$ 令 $x=a\tan t$；$\sqrt{x^2-a^2}$ 令 $x=a\sec t$。</div>
+
+<div class="example"><b>例7</b> 求 $\int\frac{x}{\sqrt{1-x^2}}dx$。<br><b>解</b>：令 $u=1-x^2$，$du=-2xdx$，原式 $=-\frac{1}{2}\int\frac{du}{\sqrt{u}}=-\sqrt{1-x^2}+C$。</div>
+
+<div class="example"><b>例8</b> 求 $\int\sqrt{a^2-x^2}dx$。<br><b>解</b>：令 $x=a\sin t$，则 $dx=a\cos tdt$，原式 $=a^2\int\cos^2tdt=\frac{a^2}{2}(t+\sin t\cos t)+C=\frac{a^2}{2}\arcsin\frac{x}{a}+\frac{x}{2}\sqrt{a^2-x^2}+C$。</div>
+
+
+
+<h3 id="g4-3">§3 分部积分法</h3>
+
+<div class="tip"><b>口诀：反对幂指三</b>——选u的优先级：反三角函数＞对数＞幂函数＞指数＞三角函数。越靠前的越适合当u（求导会变简单）。</div>
+
+<div class="formula">$\int udv=uv-\int vdu$。选择 $u$ 的优先级：反三角函数→对数→幂→指数→三角（"反对幂指三"口诀）。</div>
+
+<div class="example"><b>例9</b> 求 $\int x^2 e^xdx$。<br><b>解</b>：$\int x^2 e^xdx=\int x^2de^x=x^2e^x-\int e^x\cdot 2xdx=x^2e^x-2\int xde^x=x^2e^x-2xe^x+2\int e^xdx=e^x(x^2-2x+2)+C$。</div>
+
+<div class="example"><b>例10</b> 求 $\int e^x\sin xdx$。<br><b>解</b>：两次分部积分后解方程：$I=\int e^x\sin xdx=e^x\sin x-\int e^x\cos xdx=e^x\sin x-e^x\cos x-\int e^x\sin xdx=e^x(\sin x-\cos x)-I$，得 $I=\frac{e^x}{2}(\sin x-\cos x)+C$。</div>
+
+
+
+<h3 id="g4-4">§4 有理函数的积分</h3>
+
+<div class="note"><b>部分分式分解</b>：就像把7/12拆成1/3+1/4更容易处理，把复杂的有理分式拆成简单分式之和再积分。</div>
+
+<div class="def">有理函数 $\frac{P(x)}{Q(x)}$（$P,Q$ 为多项式）。若分子次数 $\ge$ 分母次数，先做多项式除法化为多项式+真分式。真分式分解为部分分式：$\frac{A}{(x-a)^k}+\frac{Bx+C}{(x^2+px+q)^m}$ 等形式，逐项积分。</div>
+
+<div class="example"><b>例11</b> 求 $\int\frac{1}{x^2-1}dx$。<br><b>解</b>：$\frac{1}{x^2-1}=\frac{1}{2}(\frac{1}{x-1}-\frac{1}{x+1})$，故 $\int\frac{1}{x^2-1}dx=\frac{1}{2}\ln|\frac{x-1}{x+1}|+C$。</div>
+
+
+
+<div class="link">不定积分中的换元法和分部积分法是<b>定积分</b>和<b>微分方程</b>求解的核心工具。分部积分 $\int udv=uv-\int vdu$ 与<b>概率论</b>中 $E[g(X)]=\int g(x)f(x)dx$ 的展开有结构相似性——本质上都是乘积的分解与重组。</div>
+
+
+
+<h2 id="g5">第五章 定积分</h2>
+
+<h3 id="g5-1">§1 定积分的概念与性质</h3>
+
+<div class="def" data-label="1.1 定积分定义">$$\int_a^b f(x)dx=\lim_{\lambda\to 0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i$$其中 $\lambda=\max\{\Delta x_i\}$。$[a,b]$：积分区间，$f(x)$：被积函数，$x$：积分变量。几何意义：曲边梯形面积的代数和。</div>
+
+<div class="thm"><b>可积条件</b>：① $f\in C[a,b]\Rightarrow f\in R[a,b]$（连续必可积）；② $f$ 在 $[a,b]$ 上有界且仅有有限个间断点 $\Rightarrow f\in R[a,b]$。</div>
+
+<div class="example"><b>例1</b> 利用定义求 $\int_0^1 xdx$。<br><b>解</b>：等分 $[0,1]$ 为 $n$ 份，取 $\xi_i=\frac{i}{n}$，$\sum\frac{i}{n}\cdot\frac{1}{n}=\frac{n+1}{2n}\to\frac{1}{2}$（$n\to\infty$）。</div>
+
+
+
+<h3 id="g5-2">§2 微积分基本公式</h3>
+
+<div class="note"><b>牛顿-莱布尼茨公式</b>把"求曲边面积"和"求切线斜率"这两个看似毫不相关的问题统一起来了——这是整个数学史上最伟大的发现之一。</div>
+
+<div class="note"><b>牛顿-莱布尼茨公式的历史意义</b>：它把求面积（积分）和求切线斜率（导数）这两个看似无关的问题统一起来了。这是人类数学史上最重要的发现之一。</div>
+
+<div class="thm"><b>积分上限函数</b>：$\Phi(x)=\int_a^x f(t)dt$，则 $\Phi'(x)=f(x)$（$f$ 在 $x$ 处连续）。<br><b>牛顿-莱布尼茨公式</b>：若 $F'(x)=f(x)$，则 $\int_a^b f(x)dx=F(b)-F(a)$。这是微积分的核心公式，连接了不定积分（原函数）与定积分（极限求和）。</div>
+
+<div class="example"><b>例2</b> 求 $\frac{d}{dx}\int_0^x \sin t^2dt$。<br><b>解</b>：由积分上限函数求导公式，直接得 $\sin x^2$。</div>
+
+
+
+<h3 id="g5-3">§3 定积分的换元法和分部积分法</h3>
+
+<div class="formula"><b>换元法</b>：$\int_a^b f(x)dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)dt$，其中 $a=\varphi(\alpha),b=\varphi(\beta)$。注意上下限对应。<br><b>分部积分</b>：$\int_a^b udv=[uv]_a^b-\int_a^b vdu$。</div>
+
+<div class="example"><b>例3</b> 求 $\int_0^{\pi/2}\sin^2 xdx$。<br><b>解</b>：$\int_0^{\pi/2}\sin^2 xdx=\int_0^{\pi/2}\frac{1-\cos 2x}{2}dx=[\frac{x}{2}-\frac{\sin2x}{4}]_0^{\pi/2}=\frac{\pi}{4}$。</div>
+
+
+
+<h3 id="g5-4">§4 反常积分</h3>
+
+<div class="note"><b>反常积分的直觉</b>：∫_1^∞ 1/x^2 dx收敛（面积有限），∫_1^∞ 1/x dx发散（面积无限）。判断的关键在于被积函数趋近于0的速度够不够快——1/x^2比1/x收敛得快，所以面积有限。</div>
+
+<div class="def"><b>无穷限反常积分</b>：$\int_a^{+\infty}f(x)dx=\lim_{b\to+\infty}\int_a^b f(x)dx$。若极限存在称收敛。<br><b>无界函数反常积分（瑕积分）</b>：若 $\lim_{x\to b^-}f(x)=\infty$，$\int_a^b f(x)dx=\lim_{\varepsilon\to0^+}\int_a^{b-\varepsilon}f(x)dx$。</div>
+
+<div class="thm">$\int_1^{+\infty}\frac{1}{x^p}dx$：$p>1$ 收敛，$p\le1$ 发散。$\int_0^1\frac{1}{x^p}dx$：$p<1$ 收敛，$p\ge1$ 发散。</div>
+
+<div class="link">$\int_0^\infty e^{-x}dx=1$ 即为指数分布的归一化常数；$\int_{-\infty}^\infty e^{-x^2}dx=\sqrt{\pi}$ 是正态分布的归一化常数，用到<b>二重积分</b>极坐标变换。</div>
+
+
+
+<h2 id="g6">第六章 定积分的应用</h2>
+
+<h3 id="g6-1">§1 定积分的元素法</h3>
+
+<div class="note"><b>微元法的思想</b>：把整体切成无数小片→用简单公式算出小片的量→把所有小片加起来。就像切披萨——每小片近似三角形，面积≈1/2r^2dθ，积分得总面积πr^2。</div>
+
+<div class="def">选取积分变量 $x$，任取微元 $[x,x+dx]$，求出微元上的部分量 $dU=f(x)dx$，再积分 $U=\int_a^b f(x)dx$。关键是正确写出微元表达式 $dU$。</div>
+
+<h3 id="g6-2">§2 定积分在几何上的应用</h3>
+
+<div class="formula">面积：$A=\int_a^b[f(x)-g(x)]dx$（直角坐标）；$A=\frac{1}{2}\int_\alpha^\beta r^2(\theta)d\theta$（极坐标）<br>旋转体体积（绕 $x$ 轴）：$V=\pi\int_a^b f^2(x)dx$<br>旋转体体积（绕 $y$ 轴，柱壳法）：$V=2\pi\int_a^b xf(x)dx$<br>弧长：$s=\int_a^b\sqrt{1+y'^2}dx$；参数方程 $s=\int_\alpha^\beta\sqrt{\varphi'^2+\psi'^2}dt$</div>
+
+<div class="example"><b>例4</b> 求 $y=x^2$ 与 $y=x$ 围成图形的面积。<br><b>解</b>：交点 $(0,0),(1,1)$。$A=\int_0^1(x-x^2)dx=[\frac{x^2}{2}-\frac{x^3}{3}]_0^1=\frac{1}{6}$。</div>
+
+<h3 id="g6-3">§3 定积分在物理上的应用</h3>
+
+<div class="formula">变力做功 $W=\int_a^b F(x)dx$；水压力；引力；质心 $\bar{x}=\frac{\int xdm}{\int dm}$；转动惯量。</div>
+
+
+
+<h2 id="g7">第七章 微分方程</h2>
+
+<h3 id="g7-1">§1 基本概念</h3>
+
+<div class="def">含未知函数及其导数的方程称为<b>微分方程</b>。分类：常微分方程（ODE，一元）vs 偏微分方程（PDE，多元）。<b>阶</b>：最高阶导数的阶数。<b>通解</b>：含独立任意常数的解。特解：确定了常数的解。初始条件：给定函数及若干阶导数在某点的值。</div>
+
+
+
+<h3 id="g7-2">§2 可分离变量的微分方程</h3>
+
+<div class="note"><b>生活例子</b>：一杯热咖啡的冷却速度与当前温度和环境温差成正比→dT/dt=-k(T-T_room)。分离变量积分可得T(t)=T_room+(T_0-T_room)e^{-kt}——这就是牛顿冷却定律。</div>
+
+<div class="formula">$\frac{dy}{dx}=f(x)g(y)\Rightarrow\int\frac{dy}{g(y)}=\int f(x)dx$（$g(y)\neq 0$）。</div>
+
+<div class="example"><b>例5</b> 求 $y'=2xy$ 的通解。<br><b>解</b>：$\frac{dy}{y}=2xdx$，积分 $\ln|y|=x^2+C$，故 $y=Ce^{x^2}$。</div>
+
+
+
+<h3 id="g7-3">§3 齐次方程</h3>
+
+<div class="note"><b>判断齐次方程的技巧</b>：如果方程中每一项的x和y的次数之和相等，就是齐次方程。令u=y/x，方程化为可分离变量型。几何上，齐次方程的积分曲线关于原点"放射状相似"。</div>
+
+<div class="formula">$\frac{dy}{dx}=\varphi(\frac{y}{x})$ 型。令 $u=\frac{y}{x}$，$y=ux$，$\frac{dy}{dx}=u+x\frac{du}{dx}$，化为可分离变量方程。</div>
+
+
+
+<h3 id="g7-4">§4 一阶线性微分方程</h3>
+
+<div class="tip"><b>通解公式记忆</b>：y=e^{-∫Pdx}[∫Qe^{∫Pdx}dx+C]。先算∫Pdx，再算积分因子e^{∫Pdx}，然后代入公式。</div>
+
+<div class="formula">$y'+P(x)y=Q(x)$ 的通解公式：$$y=e^{-\int Pdx}\left[\int Q e^{\int Pdx}dx+C\right]$$</div>
+
+<div class="example"><b>例6</b> 求 $y'+\frac{1}{x}y=x$ 的通解。<br><b>解</b>：$P=\frac{1}{x}$，$\int Pdx=\ln x$，$e^{\int Pdx}=x$。$y=\frac{1}{x}[\int x\cdot xdx+C]=\frac{1}{x}[\frac{x^3}{3}+C]=\frac{x^2}{3}+\frac{C}{x}$。</div>
+
+
+
+<h3 id="g7-5">§5 可降阶的高阶微分方程</h3>
+
+<div class="tip"><b>降阶策略</b>：y''=f(x)型→逐次积分；y''=f(x,y')型→令p=y'化一阶；y''=f(y,y')型→令p=y',y''=p·dp/dy。</div>
+
+<div class="formula">① $y^{(n)}=f(x)$ 型：逐次积分。<br>② $y''=f(x,y')$ 型：令 $p=y'$，化为一阶 $p'=f(x,p)$。<br>③ $y''=f(y,y')$ 型：令 $p=y'$，以 $y$ 为自变量 $y''=p\frac{dp}{dy}$。</div>
+
+
+
+<h3 id="g7-6">§6 高阶线性微分方程解的结构</h3>
+
+<div class="thm">$n$ 阶齐次线性ODE通解 = $C_1y_1+\cdots+C_ny_n$（$y_i$ 为 $n$ 个线性无关特解）。非齐次通解 = 齐次通解 + 非齐次的一个特解。</div>
+
+
+
+<h3 id="g7-7">§7 常系数齐次线性微分方程</h3>
+
+<div class="note"><b>弹簧振子模型</b>：mx"+kx=0（m为质量，k为劲度系数）。特征方程mr^2+k=0⇒r=±iω（ω=√(k/m)为角频率）。通解x=C1cosωt+C2sinωt——描述了弹簧的往复振动。</div>
+
+<div class="formula">$y''+py'+qy=0$ 特征方程 $r^2+pr+q=0$：<br>$\Delta>0$（不等实根 $r_1,r_2$）：$y=C_1e^{r_1x}+C_2e^{r_2x}$<br>$\Delta=0$（重根 $r$）：$y=(C_1+C_2x)e^{rx}$<br>$\Delta<0$（复根 $r=\alpha\pm i\beta$）：$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$</div>
+
+
+
+<h3 id="g7-8">§8 常系数非齐次线性微分方程</h3>
+
+<div class="formula">$f(x)=e^{\lambda x}P_m(x)$ 型：特解 $y^*=x^kQ_m(x)e^{\lambda x}$，$k$ 视 $\lambda$ 是否为特征根。<br>$f(x)=e^{\lambda x}[P_m\cos\omega x+Q_n\sin\omega x]$ 型：特解含三角函数组合。</div>
+
+<div class="link">ODE特征方程与<b>线代</b>特征值问题同构：$\vec{y}'=A\vec{y}$ 的解 $\vec{y}=e^{At}\vec{y}_0$，$e^{At}$ 由 $A$ 的特征值决定。这是微分方程与矩阵理论深度融合的范例。</div>
+
+
+
+
+
+<h2 id="g8">第八章 空间解析几何与向量代数</h2>
+
+
+
+<h3 id="g8-1">§1 向量及其线性运算</h3>
+
+<div class="note"><b>向量 vs 数量</b>：温度是标量（只有大小），风速是向量（有大小和方向）。向量加法的三角形法则：先走a再走b=直接走a+b（首尾相连）。</div>
+
+<div class="def" data-label="8.1 向量概念">既有大小又有方向的量称为<b>向量</b>（矢量）。记 $\vec{a}$ 或 $\mathbf{a}$。$\vec{0}$ 为零向量。单位向量 $\vec{a}^0=\frac{\vec{a}}{|\vec{a}|}$。$\vec{a}$ 与 $\vec{b}$ 平行（共线）记 $\vec{a}\parallel\vec{b}$。</div>
+
+<div class="formula">向量加法：平行四边形法则或三角形法则。数乘：$\lambda\vec{a}$，$|\lambda|>0$ 同向，$<0$ 反向。坐标表示：$\vec{a}=(a_x,a_y,a_z)=a_x\vec{i}+a_y\vec{j}+a_z\vec{k}$。</div>
+
+
+
+<h3 id="g8-2">§2 数量积、向量积、混合积</h3>
+
+<div class="note"><b>点积的物理意义</b>：力·位移=做功（W=F·s·cosθ）。叉积的物理意义：力×力臂=力矩。叉积的结果垂直于两个向量所在的平面。</div>
+
+<div class="formula"><b>数量积（点积）</b>：$\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta=a_xb_x+a_yb_y+a_zb_z$。$\vec{a}\perp\vec{b}\iff\vec{a}\cdot\vec{b}=0$。<br><b>向量积（叉积）</b>：$\vec{a}\times\vec{b}=|\vec{a}||\vec{b}|\sin\theta\,\vec{n}=\begin{vmatrix}\vec{i}&\vec{j}&\vec{k}\\a_x&a_y&a_z\\b_x&b_y&b_z\end{vmatrix}$。结果垂直于 $\vec{a}$ 和 $\vec{b}$。<br><b>混合积</b>：$(\vec{a}\times\vec{b})\cdot\vec{c}=\begin{vmatrix}a_x&a_y&a_z\\b_x&b_y&b_z\\c_x&c_y&c_z\end{vmatrix}$，绝对值等于以三向量为棱的平行六面体体积。</div>
+
+
+
+<h3 id="g8-3">§3 平面及其方程</h3>
+
+<div class="tip"><b>求平面方程三要素</b>：一个点+一个法向量。点法式A(x-x0)+B(y-y0)+C(z-z0)=0。法向量可以从两个方向向量的叉积得到。</div>
+
+<div class="formula"><b>点法式</b>：$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$，法向量 $\vec{n}=(A,B,C)$。<br><b>一般式</b>：$Ax+By+Cz+D=0$。平面与坐标轴的截距式：$\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1$。<br>两平面夹角：$\cos\theta=\frac{|\vec{n}_1\cdot\vec{n}_2|}{|\vec{n}_1||\vec{n}_2|}$。点到平面的距离：$d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$。</div>
+
+
+
+<h3 id="g8-4">§4 空间直线及其方程</h3>
+
+<div class="tip"><b>求直线方程需要</b>：一个点+一个方向向量。对称式(x-x0)/m=(y-y0)/n=(z-z0)/p的分子是坐标差，分母是方向分量。</div>
+
+<div class="formula"><b>一般式</b>（两平面交线）：$\begin{cases}A_1x+B_1y+C_1z+D_1=0\\A_2x+B_2y+C_2z+D_2=0\end{cases}$。<br><b>点向式（对称式）</b>：$\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}$，方向向量 $\vec{s}=(m,n,p)$。<br><b>参数式</b>：$\begin{cases}x=x_0+mt\\y=y_0+nt\\z=z_0+pt\end{cases}$。</div>
+
+
+
+<h3 id="g8-5">§5 曲面及其方程</h3>
+
+<div class="note"><b>旋转抛物面=卫星天线</b>：z=x^2+y^2的形状像一个碗，所有平行于z轴的入射光线会聚焦到焦点——这就是卫星天线的原理。马鞍面z=x^2-y^2则像一个马鞍——一个方向凹向上，另一个方向凹向下。</div>
+
+<div class="formula"><b>球面</b>：$(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2$。<br><b>旋转曲面</b>：$f(y,z)=0$ 绕 $z$ 轴旋转得 $f(\pm\sqrt{x^2+y^2},z)=0$。<br><b>柱面</b>：$F(x,y)=0$ 在空间中表示母线平行于 $z$ 轴的柱面。<br><b>二次曲面</b>：椭球面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$；椭圆抛物面 $z=\frac{x^2}{a^2}+\frac{y^2}{b^2}$；双曲抛物面（马鞍面）$z=\frac{x^2}{a^2}-\frac{y^2}{b^2}$；单叶双曲面；双叶双曲面。</div>
+
+
+
+<h3 id="g8-6">§6 空间曲线及其方程</h3>
+
+<div class="note"><b>空间曲线</b>可以看作两张曲面的交线（一般式），也可以看作质点的运动轨迹（参数式x=x(t),y=y(t),z=z(t)）。螺旋线就是"圆周运动+匀速上升"。</div>
+
+<div class="formula"><b>一般式</b>：两张曲面交线。\n<b>参数式</b>：$x=x(t),y=y(t),z=z(t)$。螺旋线 $x=a\cos t,y=a\sin t,z=bt$。<br>空间曲线在坐标面上的投影：消去 $z$ 得 $F(x,y)=0$，即为在 $xOy$ 面上的投影柱面。</div>
+
+
+
+<h2 id="g9">第九章 多元函数微分法及其应用</h2>
+
+
+
+<h3 id="g9-1">§1 多元函数的基本概念</h3>
+
+<div class="note"><b>二元函数的直观理解</b>：z=f(x,y)是一个曲面。固定y=y0，z=f(x,y0)就是曲面上的一条截面线；对x求偏导就是求这条截面线的切线斜率。</div>
+
+<div class="def" data-label="9.1 区域与多元函数">$\mathbb{R}^2$ 中的<b>区域</b>：连通的开集。$P_0$ 的 $\delta$ 邻域 $U(P_0,\delta)=\{(x,y)\mid\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta\}$。<br><b>二元函数</b>：$z=f(x,y)$，定义域 $D\subset\mathbb{R}^2$，值域 $\subset\mathbb{R}$。图像为 $\mathbb{R}^3$ 中的曲面。极限 $\lim_{(x,y)\to(x_0,y_0)}f(x,y)=A$。</div>
+
+
+
+<h3 id="g9-2">§2 偏导数</h3>
+
+<div class="note"><b>偏导数的直觉</b>：z=f(x,y)是一座山。f_x是沿正x方向走一步的坡度，f_y是沿正y方向的坡度。两个方向的坡度通常不同——就像山的南坡和西坡陡峭程度不同。</div>
+
+<div class="def">$f_x(x_0,y_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}$，对 $y$ 类似。几何：$f_x$ 是曲面被平面 $y=y_0$ 截得的曲线在 $x_0$ 处切线的斜率。<br><b>二阶偏导</b>：$f_{xx},f_{xy},f_{yx},f_{yy}$。若 $f_{xy}$ 和 $f_{yx}$ 连续，则 $f_{xy}=f_{yx}$。</div>
+
+<div class="example"><b>例1</b> 求 $z=x^3y+xy^2$ 的偏导数。<br><b>解</b>：$z_x=3x^2y+y^2$（视 $y$ 为常数），$z_y=x^3+2xy$（视 $x$ 为常数）。</div>
+
+
+
+<h3 id="g9-3">§3 全微分</h3>
+
+<div class="note"><b>全微分的直觉</b>：一元函数的dy=f'dx是"切线代替曲线"。二元函数的dz=f_xdx+f_ydy是"切平面代替曲面"——用两个方向切线组成的平面近似曲面。</div>
+
+<div class="def">若 $\Delta z=f_x\Delta x+f_y\Delta y+o(\rho)$（$\rho=\sqrt{\Delta x^2+\Delta y^2}\to0$），则 $dz=f_xdx+f_ydy$ 为<b>全微分</b>。可微 $\Rightarrow$ 偏导数存在且连续。偏导数连续 $\Rightarrow$ 可微（充分条件）。</div>
+
+<div class="example"><b>例2</b> 求 $z=x^2+y^2$ 的全微分。<br><b>解</b>：$dz=2xdx+2ydy$。</div>
+
+
+
+<h3 id="g9-4">§4 多元复合函数的求导法则</h3>
+
+<div class="formula">$z=f(u,v),u=\varphi(x,y),v=\psi(x,y)$：$\frac{\partial z}{\partial x}=f_u\varphi_x+f_v\psi_x$，$\frac{\partial z}{\partial y}$ 类似。<br>$z=f(u,v),u=\varphi(t),v=\psi(t)$：$\frac{dz}{dt}=f_u\varphi'+f_v\psi'$（全导数）。<br>全微分形式不变性：无论 $u,v$ 是自变量还是中间变量，$dz=f_udu+f_vdv$ 总成立。</div>
+
+
+
+<h3 id="g9-5">§5 隐函数的求导公式</h3>
+
+<div class="formula">$F(x,y)=0$ 确定 $y=y(x)$：$\frac{dy}{dx}=-\frac{F_x}{F_y}$（$F_y\neq0$）。<br>$F(x,y,z)=0$ 确定 $z=z(x,y)$：$z_x=-\frac{F_x}{F_z},z_y=-\frac{F_y}{F_z}$。</div>
+
+
+
+<h3 id="g9-6">§6 多元函数微分学的几何应用</h3>
+
+<div class="formula">空间曲线 $\vec{r}=(x(t),y(t),z(t))$ 的切向量 $\vec{r}'=(x',y',z')$。<br>曲面 $F(x,y,z)=0$ 的法向量 $\vec{n}=(F_x,F_y,F_z)$。切平面：$F_x(X-x_0)+F_y(Y-y_0)+F_z(Z-z_0)=0$。</div>
+
+
+
+<h3 id="g9-7">§7 方向导数与梯度</h3>
+
+<div class="note"><b>梯度=指南针</b>：站在山坡上的某一点，梯度方向就是最陡的上山方向，梯度的模就是最陡方向的坡度。垂直于梯度的方向是水平方向（等高线方向）。这就是梯度下降法的基础。</div>
+
+<div class="formula">$\frac{\partial f}{\partial\vec{l}}=f_x\cos\alpha+f_y\cos\beta+f_z\cos\gamma=\nabla f\cdot\vec{l}^0$。梯度 $\nabla f=(f_x,f_y,f_z)$ 指向函数增长最快的方向。梯度与等值面（线）垂直。</div>
+
+
+
+<h3 id="g9-8">§8 多元函数的极值及其求法</h3>
+
+<div class="thm"><b>无条件极值</b>：必要 $f_x=f_y=0$。充分：$A=f_{xx},B=f_{xy},C=f_{yy}$，$\Delta=AC-B^2$。$\Delta>0$ 时 $A>0$ 极小/$A<0$ 极大；$\Delta<0$ 无极值。<br><b>条件极值（拉格朗日乘数法）</b>：求 $z=f$ 在 $\varphi=0$ 下的极值，构造 $L=f+\lambda\varphi$，解 $\nabla L=0$。</div>
+
+<div class="example"><b>例3</b> 求 $z=xy$ 在 $x+y=1$ 下的极值。<br><b>解</b>：$L=xy+\lambda(x+y-1)$。解 $y+\lambda=0,x+\lambda=0,x+y=1$ 得 $x=y=\frac{1}{2},\lambda=-\frac{1}{2}$。极值 $z=\frac{1}{4}$。</div>
+
+
+
+<h2 id="g10">第十章 重积分</h2>
+
+
+
+<h3 id="g10-1">§1 二重积分的概念与性质</h3>
+
+<div class="def">$\iint_D f(x,y)d\sigma=\lim_{\lambda\to0}\sum\sum f(\xi_i,\eta_i)\Delta\sigma_i$。几何：曲顶柱体体积（$f\ge0$ 时）；物理：平面薄片质量（$f$ 为面密度）。性质：线性、区域可加性、保序性、中值定理。</div>
+
+
+
+<h3 id="g10-2">§2 二重积分的计算法</h3>
+
+<div class="note"><b>极坐标的妙用</b>：圆形区域的积分（如x^2+y^2≤a^2），用直角坐标非常困难，但用极坐标变成∫dθ∫f(r)rdr——积分变得简单。关键是把微元面积dxdy换成rdrdθ。</div>
+
+<div class="formula"><b>直角坐标</b>：$X$ 型区域 $\iint_D fdxdy=\int_a^bdx\int_{y_1(x)}^{y_2(x)}fdy$；$Y$ 型：$\int_c^ddy\int_{x_1(y)}^{x_2(y)}fdx$。<br><b>交换积分次序</b>：根据积分区域 $D$ 的图形，改写积分限。<br><b>极坐标</b>：$x=r\cos\theta,y=r\sin\theta$，$dxdy=r\,drd\theta$。适用于圆域、扇形域、$f(x^2+y^2)$ 型。</div>
+
+<div class="example"><b>例4</b> 交换 $\int_0^1dx\int_0^x f(x,y)dy$ 的积分次序。<br><b>解</b>：$D$ 为 $0\le x\le1,0\le y\le x$，即 $0\le y\le1,y\le x\le1$。故 $=\int_0^1dy\int_y^1f(x,y)dx$。</div>
+
+<div class="example"><b>例5</b> 求 $\iint_D e^{-x^2-y^2}dxdy$，$D:全平面$。<br><b>解</b>：极坐标 $\int_0^{2\pi}d\theta\int_0^{\infty}e^{-r^2}r\,dr=2\pi\cdot\frac{1}{2}=\pi$。由此导出 $\int_{-\infty}^{\infty}e^{-x^2}dx=\sqrt{\pi}$（正态分布归一化常数的由来）。</div>
+
+
+
+<h3 id="g10-3">§3 三重积分</h3>
+
+<div class="note"><b>球坐标最常用于</b>：球体、锥体、球冠等有"球对称"的区域。关键：dV=r^2sinφ·dr dφ dθ。r从0到R,φ从0到π,θ从0到2π覆盖整个球。</div>
+
+<div class="def">$\iiint_\Omega f(x,y,z)dV$。<b>直角坐标</b>：化为三次积分（投影法或截面法）。<br><b>柱坐标</b>：$x=r\cos\theta,y=r\sin\theta,z=z$，$dV=r\,drd\theta dz$。<br><b>球坐标</b>：$x=r\sin\varphi\cos\theta,y=r\sin\varphi\sin\theta,z=r\cos\varphi$，$dV=r^2\sin\varphi\,drd\varphi d\theta$。</div>
+
+
+
+<h3 id="g10-4">§4 重积分的应用</h3>
+
+<div class="formula">曲面面积：$S=\iint_D\sqrt{1+z_x^2+z_y^2}dxdy$。质心、转动惯量、引力等物理量可用重积分表示。</div>
+
+
+
+<h2 id="g11">第十一章 曲线积分与曲面积分</h2>
+
+
+
+<h3 id="g11-1">§1 对弧长的曲线积分（第一类）</h3>
+
+<div class="formula">$\int_L f(x,y)ds=\int_\alpha^\beta f(x(t),y(t))\sqrt{x'^2+y'^2}dt$。物理意义：曲线型构件的质量（$f$ 为线密度）。与路径方向无关。</div>
+
+
+
+<h3 id="g11-2">§2 对坐标的曲线积分（第二类）</h3>
+
+<div class="formula">$\int_L Pdx+Qdy=\int_\alpha^\beta[P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)]dt$。物理意义：变力沿曲线做功。与路径方向有关（反向变号）。</div>
+
+
+
+<h3 id="g11-3">§3 格林公式及其应用</h3>
+
+<div class="thm">$\oint_L Pdx+Qdy=\iint_D(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})dxdy$。沟通封闭曲线积分与二重积分。<br><b>推论</b>：曲线积分与路径无关 $\iff\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$（单连通区域内）。此时 $Pdx+Qdy$ 是某函数的全微分。</div>
+
+
+
+<h3 id="g11-4">§4 对面积的曲面积分（第一类）</h3>
+
+<div class="formula">$\iint_\Sigma f(x,y,z)dS=\iint_D f(x,y,z(x,y))\sqrt{1+z_x^2+z_y^2}dxdy$。物理：曲面型构件的质量。</div>
+
+
+
+<h3 id="g11-5">§5 对坐标的曲面积分（第二类）</h3>
+
+<div class="formula">$\iint_\Sigma Pdydz+Qdzdx+Rdxdy$。有向曲面，与法向量方向有关。</div>
+
+
+
+<h3 id="g11-6">§6 高斯公式 · 通量与散度</h3>
+
+<div class="thm">$\oiint_{\Sigma}Pdydz+Qdzdx+Rdxdy=\iiint_\Omega(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z})dV$。<br>散度 $\text{div}\vec{F}=\nabla\cdot\vec{F}=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$。</div>
+
+
+
+<h3 id="g11-7">§7 斯托克斯公式 · 环流量与旋度</h3>
+
+<div class="thm">$\oint_L Pdx+Qdy+Rdz=\iint_\Sigma\begin{vmatrix}dydz&dzdx&dxdy\\\partial/\partial x&\partial/\partial y&\partial/\partial z\\P&Q&R\end{vmatrix}$。<br>旋度 $\text{rot}\vec{F}=\nabla\times\vec{F}$。环流量 $\Gamma=\oint_L\vec{F}\cdot d\vec{r}$。</div>
+
+
+
+<h2 id="g12">第十二章 无穷级数</h2>
+
+
+
+<h3 id="g12-1">§1 常数项级数的概念和性质</h3>
+
+<div class="def">级数 $\sum u_n$ 的部分和 $s_n=\sum_{k=1}^n u_k$。若 $\lim s_n=s$ 存在，称级数<b>收敛</b>于 $s$。$r_n=s-s_n$ 为余项。必要条件：$\lim u_n=0$（不满足必发散）。收敛级数的基本性质：线性、增减有限项不改敛散性、加括号不改收敛性。</div>
+
+
+
+<h3 id="g12-2">§2 常数项级数的审敛法</h3>
+
+<div class="tip"><b>审敛法选择策略</b>：①先看 un→0 是否成立；②比值法/根值法最简单优先试；③含 n! 或指数用比值法；④含 n^p 用 p-级数比较；⑤交错级数用莱布尼茨；⑥以上都失效才用比较法或积分审敛法。</div>
+
+<div class="thm"><b>正项级数</b>（$u_n\ge0$）：充要条件为部分和有界。<br><b>比较法</b>：若 $u_n\le v_n$（$n$ 充分大）且 $\sum v_n$ 收敛，则 $\sum u_n$ 收敛。<br><b>比值法（达朗贝尔）</b>：$\lim\frac{u_{n+1}}{u_n}=\rho$，$\rho<1$ 收敛，$>1$ 发散，$=1$ 无法判断。<br><b>根值法（柯西）</b>：$\lim\sqrt[n]{u_n}=\rho$，判断同上。<br><b>极限比较法</b>：$\lim n^p u_n=l$（$0<l<\infty$），则 $p>1$ 收敛。<br><b>交错级数审敛法（莱布尼茨）</b>：$u_n\ge0$ 单调减且趋于 $0$，则 $\sum(-1)^{n-1}u_n$ 收敛。<br><b>绝对收敛</b>：$\sum|u_n|$ 收敛则原级数收敛，称绝对收敛；原级数收敛而 $\sum|u_n|$ 发散称条件收敛。</div>
+
+<div class="example"><b>例6</b> 判断 $\sum\frac{1}{n^2}$ 的敛散性。<br><b>解</b>：$p=2>1$ 的 $p$-级数，收敛。$\zeta(2)=\sum\frac{1}{n^2}=\frac{\pi^2}{6}$。</div>
+
+
+
+<h3 id="g12-3">§3 幂级数</h3>
+
+<div class="note"><b>幂级数就像无限长的多项式</b>：它把函数表示为x的各次幂的线性组合。在收敛区间内，可以逐项求导和逐项积分——比直接处理原函数方便得多。</div>
+
+<div class="def">$\sum a_nx^n$（或 $\sum a_n(x-x_0)^n$）。<b>阿贝尔定理</b>：若在 $x_0$ 收敛，则在 $|x|<|x_0|$ 内绝对收敛。收敛半径 $R=\lim|\frac{a_n}{a_{n+1}}|$。收敛域为 $(-R,R)$，端点需单独判断。<br>幂级数在收敛域内可<b>逐项求导</b>和<b>逐项积分</b>，收敛半径不变。两幂级数可进行四则运算。</div>
+
+<div class="formula">常用展开（$|x|<1$ 时）：$\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n$，$e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$，$\sin x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)!}$，$\cos x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{(2n)!}$，$\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$</div>
+
+<div class="example"><b>例7</b> 求 $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ 的和函数。<br><b>解</b>：记 $S(x)=\sum\frac{x^n}{n!}$，则 $S'(x)=\sum\frac{x^{n-1}}{(n-1)!}=S(x)$，解 $S'=S$ 且 $S(0)=1$ 得 $S(x)=e^x$。</div>
+
+
+
+<h3 id="g12-4">§4 函数展开成幂级数</h3>
+
+<div class="def">若 $f(x)$ 在 $x_0$ 的某邻域内具有任意阶导数，则其泰勒级数为 $f(x)=\sum\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$。$x_0=0$ 时为麦克劳林级数。泰勒级数收敛到 $f(x)$ 的条件：$\lim R_n(x)=0$。</div>
+
+
+
+<h3 id="g12-5">§5 傅里叶级数</h3>
+
+<div class="note"><b>傅里叶级数的思想</b>：任何周期信号都可以分解为不同频率的正弦波和余弦波的叠加。就像白光可以分解为彩虹——时域复杂的波形，在频率域里只是几个简单的正弦分量。</div>
+
+<div class="def">以 $2\pi$ 为周期的函数 $f(x)$ 的<b>傅里叶级数</b>：$f(x)\sim\frac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx)$。<br>$a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos nx dx$，$b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin nx dx$。<br><b>狄利克雷收敛定理</b>：若 $f(x)$ 在 $[-\pi,\pi]$ 上分段单调且仅有有限个第一类间断点，则傅里叶级数收敛于 $\frac{f(x^-)+f(x^+)}{2}$。<br>奇函数展开为正弦级数（$a_n=0$）；偶函数展开为余弦级数（$b_n=0$）。周期为 $2l$ 的函数作变量代换 $t=\frac{\pi x}{l}$ 可展开。</div>
+
+<div class="example"><b>例8</b> 将 $2\pi$ 周期函数 $f(x)=|x|$（$-\pi\le x\le\pi$）展开为傅里叶级数。<br><b>解</b>：偶函数 $b_n=0$。$a_0=\pi$，$a_n=\frac{2}{\pi}\int_0^{\pi}x\cos nxdx=\frac{2}{\pi n^2}[(-1)^n-1]$。$n$ 偶数为 $0$，奇数为 $-\frac{4}{\pi n^2}$。</div>
+
+
+
+<div class="link"><b>全章关联</b>：幂级数与<b>概率论</b>矩母函数 $M(t)=E[e^{tX}]=\sum\frac{t^n}{n!}E[X^n]$ 直接相关。傅里叶级数是函数在正交三角函数基下的展开——与<b>线代</b>中向量在正交基下的坐标表示本质相同。傅里叶变换是<b>特征函数</b>（概率论）、<b>信号处理</b>、<b>量子力学</b>的共同数学基础。</div>
+
+
+
+
+
+
+
+<div style="height:10px"></div>
+
+
+
+<h1 style="margin-top:20px">📐 线性代数</h1>
+
+<p class="dim" style="font-size:15px;color:var(--gold);margin-bottom:20px">同济大学数学系 编 · 高等教育出版社 · 第六版</p>
+
+
+
+<div class="note" style="border-left-color:#55b0e0;margin-bottom:20px">
+
+<b>📝 线代符号速查</b><br>
+
+• $A=(a_{ij})_{m×n}$ — 矩阵A有m行n列，$a_{ij}$是第i行第j列元素，括号外标行列数<br>
+
+• $A^T$ — 转置：行变列、列变行。若A是m×n则A^T是n×m<br>
+
+• $|A|$ 或 $\det(A)$ — 方阵A的行列式（一个数）<br>
+
+• $A^{-1}$ — A的逆矩阵。$A·A^{-1}=I$（单位矩阵）<br>
+
+• $I$ 或 $E$ — 单位矩阵：主对角全1，其余全0。类似数字"1"<br>
+
+• $r(A)$ — 矩阵A的秩：非零子式最高阶数=A中最大的"线性独立维度"<br>
+
+• $\vec{x}=(x_1,…,x_n)^T$ — 列向量。$^T$表示转置，使其竖着写<br>
+
+• $\tau(p_1…p_n)$ — 排列的逆序数：排列中有多少对元素顺序是"反"的<br>
+
+• $\lambda$ (lambda) — 常表示特征值：$Ax=\lambda x$中的伸缩倍数<br>
+
+• $\text{tr}(A)$ — 矩阵的迹：主对角元之和=$\sum a_{ii}$
+
+</div>
+
+
+
+<h2 id="l1">第一章 行列式</h2>
+
+<p class="dim">线性代数 · 同济大学数学系 编 · 第六版</p>
+
+
+
+<h3 id="l1-1">§1 二阶与三阶行列式</h3>
+
+<div class="note"><b>什么是行列式？</b>行列式是一个"数"，由方阵计算得到。它像是一个"开关"——行列式不为零说明矩阵"可逆"，方程有唯一解；行列式为零说明矩阵"退化"，方程要么无解要么无穷多解。可以理解为矩阵的"体积缩放比"。</div>
+
+<div class="def" data-label="1.1">二阶: |a b;c d|=ad-bc。几何意义：以向量(a,c)和(b,d)为邻边的平行四边形面积。</div>
+
+<div class="example"><b>例1</b> 计算|3 1;2 5|=3×5-1×2=15-2=13。</div>
+
+<div class="def" data-label="1.1">二阶: |a b;c d|=ad-bc。三阶用对角线法则(萨鲁斯法则)。</div>
+
+<div class="example"><b>例1</b> |1 2;3 4|=1×4-2×3=-2。三阶 |1 0 2;3 1 0;-1 2 1|=1+0+12-(-2)-0-0=15。</div>
+
+
+
+<h3 id="l1-2">§2 全排列及其逆序数</h3>
+
+<div class="note"><b>逆序数的直观理解</b>：假设标准顺序是"矮到高"排队。如果队伍中一个高个子站在了矮个子前面，就构成了一个逆序。逆序总数衡量了排列"乱"的程度。</div>
+
+<div class="def" data-label="2.1 全排列">把n个不同元素排成一列，称为这n个元素的一个<b>全排列</b>，共有n!种。例如{1,2,3}的全排列有6种：123,132,213,231,312,321。</div>
+
+<div class="def" data-label="2.2 逆序与逆序数">在排列p_1p_2…p_n中，若i<j但p_i>p_j，则称p_i与p_j构成一个<b>逆序</b>。排列中逆序的总个数称为该排列的<b>逆序数</b>，记为τ(p_1p_2…p_n)。逆序数为偶(奇)数的排列称为偶(奇)排列。</div>
+
+<div class="thm"><b>对换定理</b>：一个排列中的任意两个元素对换位置，排列的奇偶性改变。</div>
+
+<div class="def" data-label="2.1">n元全排列共n!种。排列中两元素与标准次序不同时构成一个逆序。逆序总数记为τ。对换改变排列的奇偶性。</div>
+
+
+
+<h3 id="l1-3">§3 n阶行列式的定义</h3>
+
+<div class="def" data-label="3.1 正式定义">设有n^2个数a_{ij}（$i$表示行号，$j$表示列号，各从1到n），则n阶行列式定义为：D=|a_{ij}|_n=∑(-1)^{τ(p_1p_2…p_n)}a_{1p_1}a_{2p_2}…a_{np_n}，其中p_1p_2…p_n取遍所有n元排列（共n!项）。每项是取自不同行、不同列的n个元素的乘积，其符号由列标排列的逆序数决定。</div>
+
+<div class="def" data-label="3.2 特殊行列式">上三角行列式=|a_{11}a_{22}…a_{nn}|（主对角线以下全0）=a_{11}a_{22}…a_{nn}。下三角、对角行列式同理。主对角线一侧全0的行列式=对角元之积。</div>
+
+<div class="def">D=sum(-1)^τ·a1p1·a2p2···anpn (n!项之和,每项取自不同行不同列)。上三角行列式=下三角行列式=主对角元素之积。</div>
+
+
+
+<h3 id="l1-4">§4 行列式的性质</h3>
+
+<div class="note">行列式性质⑥（行变换不改变值）是计算行列式最核心的工具。通过初等行变换将矩阵化为上三角矩阵，行列式值即为主对角元之积。这是高斯消元法在行列式计算中的应用。</div>
+
+<div class="example"><b>例</b> 计算 D=|2 1 0;1 2 1;0 1 2|。解：r2-r1/2消去a21，再r3-r2消去a32，得上三角矩阵，D=2×1.5×(4/3)=4。</div>
+
+<div class="thm">①D^T=D。②互换行(列)变号。③行(列)公因子可提出。④两行(列)成比例→行列式=0。⑤某行的k倍加到另一行值不变(最实用,化为上三角)。⑥某行(列)可拆为两行列式之和。</div>
+
+<div class="tip">计算策略: 利用性质⑤将行列式化为上三角,其值等于主对角元之积。</div>
+
+
+
+<h3 id="l1-5">§5 行列式按行(列)展开</h3>
+
+<div class="note"><b>展开定理的用途</b>：当某一行有很多0时，按该行展开可以大幅减少计算量。策略：先通过行变换把某行化为只有一个非零元，再展开，瞬间降阶。这是"化零+展开"的组合技。</div>
+
+<div class="def">a_ij的余子式M_ij: 去第i行第j列后的n-1阶行列式。代数余子式A_ij=(-1)^(i+j)·M_ij。</div>
+
+<div class="thm">展开定理: D=sum a_ij·A_ij (按第i行展开)。重要推论: sum a_ik·A_jk=0(i≠j)。</div>
+
+
+
+<h3 id="l1-6">§6 克拉默法则</h3>
+
+<div class="note"><b>克拉默法则的本质</b>：当系数行列式≠0时，线性方程组的解可以写成两个行列式的比值。虽然计算量大（每个未知量都要算一个n阶行列式），但它在理论上非常重要——它清晰地表明了解与系数的关系。实际计算中，高斯消元法更高效。</div>
+
+<div class="thm">若|A|≠0,则Ax=b有唯一解 x_j=D_j/D (D_j将A第j列换为b)。</div>
+
+<div class="example"><b>例2</b> 解x+2y=5,3x+4y=11。D=|1 2;3 4|=-2, D1=|5 2;11 4|=-2, D2=|1 5;3 11|=-4。x=D1/D=1,y=2。</div>
+
+<div class="thm">若|A|≠0,则Ax=b有唯一解 x_j=D_j/D (D_j将A第j列换为b)。</div>
+
+<div class="example"><b>例2</b> 解x+2y=5,3x+4y=11。D=-2,D1=-2,D2=-4,得x=1,y=2。</div>
+
+
+
+<h2 id="l2">第二章 矩阵及其运算</h2>
+
+<h3 id="l2-1">§1 矩阵的概念</h3>
+
+<div class="def" data-label="1.1 矩阵">由m×n个数a_{ij}排成的m行n列矩形数表称为<b>m×n矩阵</b>。a_{ij}为第i行第j列元素。行数与列数相等时称为<b>方阵</b>，n称为方阵的<b>阶</b>。只有一行的矩阵称行矩阵，只有一列的称列矩阵。</div>
+
+<div class="def" data-label="1.2 特殊矩阵">单位矩阵I（主对角全1其余全0）；零矩阵O（全0）；对角矩阵diag(d1,…,dn)；数量矩阵kI；上三角矩阵；下三角矩阵；对称矩阵(A^T=A)；反对称矩阵(A^T=-A)。</div>
+
+<div class="def">m×n矩形数表。m=n时为方阵。单位矩阵I主对角线全1,零矩阵O全0。</div>
+
+<h3 id="l2-2">§2 矩阵的运算</h3>
+
+<div class="note"><b>矩阵乘法为什么这样定义？</b>矩阵乘法本质上对应"复合变换"——先做B变换再做A变换，总效果就是AB。这也解释了为什么不满足交换律：先转90度再拉长，和先拉长再转90度，结果通常不同。</div>
+
+<div class="def" data-label="2.1 矩阵乘法">A_{m×s}·B_{s×n}=C_{m×n}，c_{ij}=∑_{k=1}^{s}a_{ik}b_{kj}。注意：A的列数必须等于B的行数。</div>
+
+<div class="example"><b>例</b> A=[1 2;3 4], B=[5 6;7 8]。AB=[19 22;43 50], BA=[23 34;31 46]≠AB。</div>
+
+<div class="def" data-label="2.1 矩阵乘法">A_{m×s}·B_{s×n}=C_{m×n}，c_{ij}=∑_{k=1}^{s}a_{ik}b_{kj}。注意：A的列数必须等于B的行数。矩阵乘法满足结合律(A·B)·C=A·(B·C)和分配律，但不满足交换律。</div>
+
+<div class="example"><b>例</b> A=[1 2;3 4], B=[5 6;7 8]。AB=[19 22;43 50], BA=[23 34;31 46]≠AB。</div>
+
+<div class="formula">乘法c_ij=sum a_ik·b_kj。不满足交换律: 一般AB≠BA。</div>
+
+<div class="warn">(A+B)^2≠A^2+2AB+B^2！正确: A^2+AB+BA+B^2。</div>
+
+<h3 id="l2-3">§3 逆矩阵</h3>
+
+<div class="def" data-label="3.1 可逆矩阵">对于n阶方阵A，若存在n阶方阵B使得AB=BA=I，则称A为<b>可逆矩阵</b>（非奇异矩阵），B称为A的<b>逆矩阵</b>，记作A^{-1}。若这样的B不存在，称A为奇异矩阵。</div>
+
+<div class="thm">A可逆⇔|A|≠0⇔A满秩(r(A)=n)⇔A的行(列)向量组线性无关⇔Ax=0只有零解⇔A的特征值全不为零。</div>
+
+<div class="formula">A^{-1}=A*/|A| (伴随矩阵法)。或 (A|I)→(I|A^{-1}) (初等行变换)。(AB)^{-1}=B^{-1}A^{-1}。</div>
+
+<h3 id="l2-4">§4 矩阵分块法</h3>
+
+<div class="note"><b>分块的作用</b>：就像管理学中的"分部门"——一个大矩阵分成几个小块，每个小块各司其职。分块对角矩阵的运算最简单——各块独立计算，最后拼接。</div>
+
+<div class="def">将大矩阵划分子块运算。分块对角矩阵的逆=各对角块分别求逆。</div>
+
+
+
+<h2 id="l3">第三章 矩阵的秩与线性方程组</h2>
+
+<h3 id="l3-1">§1 矩阵的秩</h3>
+
+<div class="tip">$r(A)$中的$r$是rank的缩写。秩等于"矩阵中真正独立的信息维度数"。比如r(A)=2意味着这个矩阵本质上只有2维的信息——所有行/列都可以由2个基本行/列组合出来。</div>
+
+<div class="def" data-label="1.1 秩的求法">求秩步骤：① 用初等行变换将矩阵化为行阶梯形；② 非零行的个数即为秩。等价定义：r(A)=A中非零子式的最高阶数=r(列向量组的秩)。</div>
+
+<div class="thm">秩的性质：① r(A+B)≤r(A)+r(B)；② r(AB)≤min(r(A),r(B))；③ 若P,Q可逆则r(PAQ)=r(A)；④ r(A)=r(A^T)。</div>
+
+<div class="def">r(A): 非零子式最高阶数=行阶梯形非零行数。r(A)=r(A^T)。r(AB)≤min(r(A),r(B))。</div>
+
+<h3 id="l3-2">§2 线性方程组的解</h3>
+
+<div class="note"><b>解的结构类比</b>：非齐次通解=齐次通解+非齐次特解。这就像"自由向量+n个自由参数"——特解把你带到解空间中的一个点，齐次通解让你在这个空间中任意平移。</div>
+
+<div class="def" data-label="2.1 齐次方程组">Ax=0称为<b>齐次线性方程组</b>。它恒有零解x=0。有非零解⇔r(A)＜n。若r(A)=r＜n，则存在n-r个线性无关的解向量，它们构成<b>基础解系</b>，通解为基础解系的任意线性组合。</div>
+
+<div class="def" data-label="2.2 非齐次方程组">Ax=b(b≠0)为<b>非齐次线性方程组</b>。有解⇔r(A)=r(A,b)。通解=齐次通解+非齐次特解=η*+k1ξ1+…+k_{n-r}ξ_{n-r}。</div>
+
+<div class="thm">Ax=b有解⇔r(A)=r(A,b)。r(A)=n⇒唯一解; r(A)＜n⇒无穷多解。Ax=0有非零解⇔r(A)＜n。</div>
+
+
+
+<h2 id="l4">第四章 向量组的线性相关性</h2>
+
+<h3 id="l4-1">§1 线性相关与无关</h3>
+
+<div class="note"><b>线性相关的直觉</b>：三个向量共面就是线性相关——其中一个可以用另外两个的平行四边形法则表示出来，所以"多余"。线性无关=每个向量都有独立的方向维度。</div>
+
+<div class="def" data-label="1.1 线性组合">给定向量组α1,…,αm及数k1,…,km，称k1α1+…+kmαm为该向量组的一个<b>线性组合</b>（线性表出）。</div>
+
+<div class="def" data-label="1.2 线性相关">若存在<b>不全为零</b>的数k1,…,km使k1α1+…+kmαm=0，则称向量组α1,…,αm<b>线性相关</b>。直观理解：组中至少有一个向量可由其他向量线性表出（"多余"）。</div>
+
+<div class="def" data-label="1.3 线性无关">若k1α1+…+kmαm=0<b>仅当</b>k1=…=km=0时才成立，则称该向量组<b>线性无关</b>。直观：组中任何向量都不能由其他向量表出，所有向量都是"独立"的。</div>
+
+<div class="thm">重要结论：①m个n维向量，当m＞n时必线性相关；②n个n维向量线性无关⇔它们构成的行列式≠0。</div>
+
+<div class="def">{a1,...,am}线性相关⇔不全为零的k_i使sum k_i·a_i=0。线性无关⇔仅全零解。m＞n时m个n维向量必线性相关。</div>
+
+<h3 id="l4-2">§2 极大无关组</h3>
+
+<div class="def" data-label="2.1">向量组A中的一个部分组A0若满足：①A0线性无关；②A中任意向量均可由A0线性表出，则称A0为A的一个<b>极大线性无关组</b>。极大无关组不是唯一的，但所含向量个数唯一——称为向量组的<b>秩</b>。</div>
+
+<div class="thm">等价向量组等秩。矩阵的行秩=列秩=矩阵的秩。</div>
+
+<div class="def">极大无关组: 能表出组内其他向量的线性无关部分组。所含向量个数=向量组的秩。</div>
+
+<h3 id="l4-3">§3 向量空间</h3>
+
+<div class="note"><b>R^n之外的空间</b>：所有m×n矩阵构成一个向量空间（维数mn）。所有次数≤n的多项式构成一个向量空间（维数n+1，基为{1,x,x^2,…,x^n}）。向量空间不一定是"箭头"——只要满足加法和数乘的封闭性就行。</div>
+
+<div class="def">R^n是最典型的向量空间。基: 线性无关且张成空间的向量组。维数=基所含向量个数。</div>
+
+
+
+<h2 id="l5">第五章 特征值与特征向量</h2>
+
+<h3 id="l5-1">§1 特征值与特征向量</h3>
+
+<div class="note"><b>特征向量的直观理解</b>：矩阵A乘以向量x，通常会把x的方向和长度都改变。但如果x恰好是一个特征向量，A乘以x只会把x的长度伸缩λ倍，方向不变（或反向）。这就像找到了一把"只放大缩小、不扭曲"的尺子。特征值λ就是伸缩倍数。</div>
+
+<div class="def">若Ax=λx (x≠0)，则λ为A的<b>特征值</b>，x为对应的<b>特征向量</b>。</div>
+
+<div class="example"><b>例3</b> A=[3 -1;-1 3]。|A-λI|=(3-λ)^2-1=λ^2-6λ+8=(λ-2)(λ-4)=0。λ=2时解(A-2I)x=0得x=(1,1)^T。λ=4时得x=(1,-1)^T。</div>
+
+<div class="link">为什么特征值这么重要？PCA降维(<b>概率论</b>)、振动模态(<b>物理</b>)、PageRank(<b>图论</b>)都依赖特征值分解。</div>
+
+<div class="thm">特征值性质：① ∑λ_i=tr(A)（迹=主对角元和）；② ∏λ_i=|A|；③ λ是A的特征值⇒λ^k是A^k的特征值；④ 若A可逆，λ是A的特征值⇒1/λ是A^{-1}的特征值；⑤ 不同特征值对应的特征向量线性无关。</div>
+
+<div class="link">特征值分解是将矩阵"对角化"为最简形式。在微分方程中，y'=Ay的解由e^{λt}决定；在PCA中，最大特征值对应的特征向量是数据方差最大的方向(<b>概率论</b>)。</div>
+
+<div class="note">实对称矩阵的特征值全为实数，且不同特征值对应的特征向量正交。这一性质使实对称矩阵在物理(振动模态)、工程(应力分析)、机器学习(PCA)中广泛应用。</div>
+
+<div class="def">Ax=λx (x≠0)。sum λ_i=tr(A) ,∏λ_i=|A|。特征方程|A-λI|=0。</div>
+
+<div class="example"><b>例3</b> A=[3 -1;-1 3],特征值λ=2,4,特征向量(1,1)^T,(1,-1)^T。</div>
+
+<h3 id="l5-2">§2 相似矩阵与对角化</h3>
+
+<div class="note"><b>对角化=换坐标系</b>：同一个线性变换在不同基下矩阵不同。找到特征向量作为新基，矩阵就变成最简单的对角矩阵——所有非对角线元素归零，只剩下对角线上的特征值。</div>
+
+<div class="def" data-label="2.1 相似">对于n阶方阵A,B，若存在可逆矩阵P使P^{-1}AP=B，则称A与B<b>相似</b>，记A~B。相似矩阵有相同的特征值、行列式、迹和秩。</div>
+
+<div class="def" data-label="2.2 对角化">若A与一个对角矩阵Λ相似，则称A<b>可对角化</b>。A可对角化⇔A有n个线性无关的特征向量。此时P^{-1}AP=Λ=diag(λ1,…,λn)，P的列即为对应的特征向量。</div>
+
+<div class="thm">实对称矩阵A=A^T不仅可对角化，而且可<b>正交对角化</b>：存在正交矩阵Q(Q^T=Q^{-1})使Q^TAQ=Λ。不同特征值对应的特征向量自动正交。</div>
+
+<div class="thm">P^{-1}AP=B称相似。A可对角化⇔有n个线性无关特征向量。实对称矩阵必可正交对角化: A=QΛQ^T。</div>
+
+<div class="link">特征值分解→PCA(概率论),ODE解e^(λt)(高数),PageRank(图论)。</div>
+
+<h3 id="l5-3">§3 二次型及其标准形</h3>
+
+<div class="note"><b>二次型的几何意义</b>：x^TAx=1在二维平面上表示一个椭圆。正交对角化相当于把坐标轴旋转到椭圆的主轴方向——在新的坐标系下，椭圆方程变成标准形式λ1y1^2+λ2y2^2=1（没有交叉项）。特征值λ1,λ2决定了椭圆的形状和大小。</div>
+
+<div class="def">f=x^T·A·x (A对称)为<b>二次型</b>。正交变换化标准形f=∑λ_i·y_i^2。</div>
+
+<div class="def" data-label="3.1 二次型">n元<b>二次型</b>：f(x1,…,xn)=∑_{i=1}^n∑_{j=1}^n a_{ij}x_ix_j=x^TAx，其中A为对称矩阵(a_{ij}=a_{ji})。二次型是只含平方项和交叉乘积项（不含一次项和常数项）的二次齐次多项式。</div>
+
+<div class="def" data-label="3.2 正定性">若对任意x≠0都有f(x)＞0(≥0)，称f为<b>正定(半正定)</b>二次型。判别法：①所有特征值＞0(≥0)；②所有顺序主子式＞0(≥0)；③存在可逆矩阵C使A=C^TC。</div>
+
+<div class="def">f=x^T·A·x (A对称)为二次型。正交变换化标准形f=∑λ_i·y_i^2。正定⇔所有特征值＞0⇔顺序主子式＞0。</div>
+
+
+
+<h2 id="l6">第六章 线性空间与线性变换</h2>
+
+<h3 id="l6-1">§1 线性空间</h3>
+
+<div class="note"><b>坐标的意义</b>：选定一组基后，空间中任意向量都对应一组唯一的坐标（系数）。同一个向量在不同基下坐标不同，但它们本质是同一个向量。就像"3米"和"300厘米"是同一个长度——只是度量单位不同。</div>
+
+<div class="def" data-label="1.1 定义">设V是非空集合，R是实数域。若在V中定义了加法和数乘两种运算，且满足8条公理（交换律、结合律、零元、负元、1律、结合律×2、分配律×2），则称V为R上的<b>线性空间（向量空间）</b>。R^n是最典型的n维线性空间。</div>
+
+<div class="def" data-label="1.2 基与维数">线性空间V中线性无关且可张成V的向量组称为V的一组<b>基</b>。基所含向量个数称为V的<b>维数</b>dim V。R^n的标准基为e1=(1,0,…,0)^T,…,en=(0,…,0,1)^T。任意向量在给定基下的坐标唯一。</div><div class="def">满足8条公理的非空集合,R^n为典型。子空间对加法和数乘封闭。</div>
+
+<h3 id="l6-2">§2 线性变换</h3>
+
+<div class="def" data-label="2.1">T:V→W满足T(x+y)=Tx+Ty,T(kx)=kTx。核Ker(T)={x∈V|Tx=0}。像Im(T)={Tx|x∈V}。dim Ker+dim Im=dim V（维数公式）。</div>
+
+<div class="thm">线性变换在给定基下由一个矩阵唯一表示。不同基下的矩阵相似。特征向量和特征值描述了线性变换在特定方向上的伸缩行为。</div><div class="def">T:V→W满足T(x+y)=Tx+Ty,T(kx)=kTx。在基下对应矩阵。dim Ker+dim Im=dim V。</div>
+
+
+
+<h1 style="margin-top:20px">📊 概率论与数理统计</h1>
+
+<p class="dim" style="font-size:15px;color:var(--gold);margin-bottom:20px">浙江大学 盛骤 谢式千 潘承毅 编 · 高等教育出版社 · 第五版</p>
+
+
+
+<div class="note" style="border-left-color:#a070e0;margin-bottom:20px">
+
+<b>📝 概率符号速查</b><br>
+
+• $P(A)$ — 事件A的概率：0到1之间的数。0=不可能，1=必然<br>
+
+• $P(B|A)$ — 在A发生的条件下B发生的概率。竖线读作"给定"<br>
+
+• $X$ — 随机变量（大写字母）。$x$ — 随机变量的取值（小写字母）<br>
+
+• $X\sim B(n,p)$ — X服从参数为n,p的二项分布。$\sim$=服从<br>
+
+• $X\sim N(\mu,\sigma^2)$ — X服从均值为μ、方差为σ²的正态分布<br>
+
+• $f(x)$ — 概率密度函数（连续型）。$P(a＜X＜b)=\int_a^b f(x)dx$<br>
+
+• $F(x)=P(X\le x)$ — 分布函数：累积概率，"不超过x的概率"<br>
+
+• $E(X)$ — 数学期望：随机变量的"平均值"（加权平均）<br>
+
+• $D(X)$ 或 $\text{Var}(X)$ — 方差：衡量离散程度，越大越分散<br>
+
+• $\bar{X}$ — 样本均值。$X$上面加横线表示"平均值"<br>
+
+• $S^2$ — 样本方差。$\hat{\theta}$ — $\theta$的估计值。帽号表示"估计"<br>
+
+• $\alpha$ — 显著性水平，常取0.05。$p$值=$H_0$为真时更极端结果的概率<br>
+
+• $z_{\alpha}$ — 标准正态的上$\alpha$分位点。$P(Z＞z_{\alpha})=\alpha$<br>
+
+• $\Phi(z)$ — 标准正态分布函数。$\Phi(1.96)=0.975$<br>
+
+• $\mu$ (mu) — 总体均值。$\sigma$ (sigma) — 总体标准差
+
+</div>
+
+
+
+<h2 id="p1">第一章 概率论的基本概念</h2>
+
+<p class="dim">概率论与数理统计 · 盛骤等编 · 第五版</p>
+
+
+
+<h3 id="p1-1">§1 样本空间与事件</h3>
+
+<div class="def" data-label="1.1 随机试验">可在相同条件下重复进行、结果不止一个且事先无法确定、但所有可能结果已知的试验称为<b>随机试验</b>（记为E）。</div>
+
+<div class="def" data-label="1.2 样本空间">随机试验E的所有可能结果构成的集合称为<b>样本空间</b>S。每个可能结果称为<b>样本点</b>。样本空间的子集称为<b>随机事件</b>。单个样本点构成的事件称为<b>基本事件</b>。S本身为必然事件，∅为不可能事件。</div>
+
+<div class="def" data-label="1.3 事件运算">和事件A∪B：A与B至少有一个发生。积事件A∩B：A与B同时发生。差事件A-B：A发生而B不发生。互斥（互不相容）：A∩B=∅。对立事件Ā=S-A。</div>
+
+<div class="def">随机试验E。样本空间S:所有可能结果。事件A:S的子集。必然事件S,不可能事件∅。</div>
+
+<h3 id="p1-2">§2 概率的定义</h3>
+
+<div class="def" data-label="2.1 公理化定义">设E是随机试验，S是样本空间。若对每个事件A定义一个实数P(A)，满足：①非负性P(A)≥0；②规范性P(S)=1；③可列可加性（A_i互斥时P(∪A_i)=∑P(A_i)），则称P(A)为事件A的<b>概率</b>。</div>
+
+<div class="def" data-label="2.2 古典概型">若样本空间有限且每个样本点等可能，则P(A)=|A|/|S|=事件A所含样本点数/样本点总数。</div>
+
+<div class="thm">概率基本性质：P(∅)=0；P(Ā)=1-P(A)；P(A-B)=P(A)-P(AB)；加法公式P(A∪B)=P(A)+P(B)-P(AB)。</div>
+
+<div class="def">公理化:①P(A)≥0;②P(S)=1;③可列可加性。古典概型:P(A)=|A|/|S|。</div>
+
+<h3 id="p1-3">§3 排列与组合</h3>
+
+<div class="note"><b>排列vs组合</b>：排列讲究顺序（"班长+副班长"3选2有6种），组合不讲究顺序（"两个班委"3选2只有3种）。C_n^r=P_n^r/r!——先算排列再除以顺序数。</div>
+
+<div class="formula">P_n^r=n!/(n-r)!。C_n^r=n!/[r!(n-r)!]。</div>
+
+<h3 id="p1-4">§4 条件概率</h3>
+
+<div class="note"><b>条件概率的直觉</b>：P(A|B)是在"已知B发生了"这个新信息下，重新评估A发生的概率。就像天气预报说"明天80%概率下雨"——这是一个无条件概率。但如果补充信息"现在窗外已经是乌云密布"，你对下雨概率的估计就会上升。条件概率量化了这种"信息更新"。</div>
+
+<div class="formula">P(B|A)=P(AB)/P(A)。全概率：P(B)=∑P(A_i)P(B|A_i)。贝叶斯：P(A_i|B)=P(A_i)P(B|A_i)/∑P(A_j)P(B|A_j)。</div>
+
+
+
+<div class="note">贝叶斯公式是机器学习朴素贝叶斯分类器的理论基础。其核心思想：根据新证据（事件B发生）更新对事件A_i概率的估计（从先验P(A_i)到后验P(A_i|B)）。</div>
+
+<div class="example"><b>例</b> 某疾病发病率0.1%，检测准确率99%。若检测阳性，真正患病的概率是多少？解：P(病|阳)=0.001×0.99/[0.001×0.99+0.999×0.01]≈9%。说明即使检测准确率很高，罕见病的阳性预测值也可能很低（基数谬误）。</div>
+
+<div class="formula">P(B|A)=P(AB)/P(A)。乘法: P(AB)=P(A)P(B|A)。全概率: P(B)=∑P(A_i)P(B|A_i)。贝叶斯: P(A_i|B)=P(A_i)P(B|A_i)/∑P(A_j)P(B|A_j)。</div>
+
+<h3 id="p1-5">§5 独立性</h3>
+
+<div class="def" data-label="5.1 两事件独立">若P(AB)=P(A)P(B)，则称事件A与B<b>相互独立</b>。独立≠互斥。事实上，若P(A)P(B)＞0，则A与B互斥⇒A与B不独立（因为P(AB)=0≠P(A)P(B)）。</div>
+
+<div class="def" data-label="5.2 多事件独立">三事件A,B,C相互独立需满足：①两两独立P(AB)=P(A)P(B),P(AC)=P(A)P(C),P(BC)=P(B)P(C)；②三者交的概率P(ABC)=P(A)P(B)P(C)。四个等式缺一不可！</div>
+
+<div class="def">P(AB)=P(A)P(B)⇔独立。两两独立≠相互独立(三事件需4个等式)。</div>
+
+
+
+<h2 id="p2">第二章 随机变量及其分布</h2>
+
+<h3 id="p2-1">§1 随机变量的概念</h3>
+
+<div class="def" data-label="1.1">设E的样本空间为S={e}。若对每个e∈S有一个实数X(e)与之对应，则称X(e)为定义在S上的<b>随机变量</b>（r.v.）。本质：随机变量是样本空间到实数集的函数。引入随机变量后，随机事件可用随机变量的取值表示：{e|X(e)∈I}。</div>
+
+<div class="def" data-label="1.2 分类">离散型：取值有限或可列无限个。连续型：取值充满某个区间，可用概率密度函数描述。还有混合型等更复杂类型。</div><div class="def">X将样本点映射到实数。离散型(可列值)和连续型。</div>
+
+<h3 id="p2-2">§2 离散型随机变量</h3>
+
+<div class="tip">"分布"就是把概率"分配"到各个可能取值上。分布律就是一个表格——第1行写X可能取哪些值，第2行写每个值对应的概率。所有概率加起来=1。</div>
+
+<div class="note"><b>二项分布的生活例子</b>：抛10次硬币，出现正面的次数X~B(10,0.5)。P(X=5)=C_10^5·0.5^5·0.5^5≈0.246——10次中出现恰好5次正面的概率约24.6%。</div>
+
+<div class="note"><b>泊松分布的生活例子</b>：一个客服中心平均每小时接到3个电话。用λ=3的泊松分布可以估计：P(恰好5个电话)=3^5·e^{-3}/5!≈0.101——约10%的概率。</div>
+
+<div class="formula">二项B(n,p): P(X=k)=C_n^k·p^k·(1-p)^{n-k}。泊松π(λ): P(X=k)=λ^k·e^{-λ}/k!。</div>
+
+<div class="formula">二项分布B(n,p): P(X=k)=C_n^k·p^k·(1-p)^{n-k},E=np,D=np(1-p)。泊松分布π(λ): P(X=k)=λ^k·e^{-λ}/k!,E=D=λ。当n大p小时B(n,p)≈π(np)。</div>
+
+<h3 id="p2-3">§3 分布函数</h3>
+
+<div class="note"><b>F(x)是什么？</b>分布函数F(x)=P(X≤x)是概率的"累积"。就像成绩排名——F(80)=0.6表示60%的人成绩不超过80分。F(x)从0爬到1，全程不下降。</div><div class="def">F(x)=P(X≤x)。单调不减,右连续,F(-∞)=0,F(+∞)=1。</div>
+
+<h3 id="p2-4">§4 连续型随机变量</h3>
+
+<div class="tip">连续型不能用"概率表"（因为有无限多个值），改用密度函数f(x)。f(x)本身不是概率，但f(x)dx≈P(x＜X＜x+dx)。密度曲线下的总面积=1。正态分布的钟形曲线就是典型的密度函数图像。</div>
+
+<div class="note"><b>正态分布为什么无处不在？</b>因为中心极限定理——无论原始数据是什么分布，大量独立因素的叠加结果总是趋向正态分布。人的身高、考试分数、测量误差，都大致服从正态分布。这不是巧合，是数学定理保证的。</div>
+
+<div class="formula">N(μ,σ^2): f(x)=exp(-(x-μ)^2/(2σ^2))/(√(2π)σ)。标准化Z=(X-μ)/σ~N(0,1)。</div>
+
+<div class="example"><b>例</b> IQ~N(100,15^2)，求IQ>130的比例。解：Z=(130-100)/15=2。P(Z>2)=1-0.9772=0.0228，约2.3%。</div>
+
+<div class="example"><b>例</b> 设X~N(3,4)，求P(2<X<5)。解：标准化P(2<X<5)=P((2-3)/2<Z<(5-3)/2)=P(-0.5<Z<1)=Φ(1)-Φ(-0.5)=0.8413-0.3085=0.5328。</div>
+
+<div class="link">正态分布在自然界中无处不在——这正是中心极限定理的结论。无论原始分布如何，大量独立同分布随机变量的和近似服从正态分布。这就是统计学中"正态假设"的理论基础。</div>
+
+<div class="formula">均匀分布U(a,b): f(x)=1/(b-a)。指数分布E(λ): f(x)=λe^{-λx}(x＞0),E=1/λ。正态分布N(μ,σ^2): f(x)=(1/√(2π)σ)·exp(-(x-μ)^2/(2σ^2))。标准化Z=(X-μ)/σ~N(0,1)。3σ原则: 约99.7%数据落在(μ-3σ,μ+3σ)内。</div>
+
+<h3 id="p2-5">§5 随机变量函数的分布</h3>
+
+<div class="formula">已知X分布和Y=g(X),用F_Y(y)=P(g(X)≤y)求Y分布。</div>
+
+
+
+<h2 id="p3">第三章 多维随机变量</h2>
+
+<h3 id="p3-1">§1 二维随机变量</h3>
+
+<div class="note"><b>联合分布的直觉</b>：F(x,y)=P(X≤x且Y≤y)就像"同时满足两个条件的概率"。边缘分布就是只关心一个变量的情况（"不管Y是多少，只看X"）。</div>
+
+<div class="def" data-label="1.1 联合分布">设(X,Y)是二维随机变量。对任意实数x,y，称F(x,y)=P(X≤x,Y≤y)为(X,Y)的<b>联合分布函数</b>。F(x,y)关于x和y均单调不减且右连续，F(-∞,y)=F(x,-∞)=0，F(+∞,+∞)=1。</div>
+
+<div class="def" data-label="1.2 边缘分布">X的边缘分布F_X(x)=P(X≤x)=F(x,+∞)。Y的边缘分布F_Y(y)=F(+∞,y)。若F(x,y)=F_X(x)F_Y(y)，则X与Y<b>相互独立</b>。</div>
+
+<div class="def">联合分布F(x,y)。边缘F_X(x)=F(x,∞)。独立⇔F(x,y)=F_X(x)F_Y(y)。</div>
+
+<h3 id="p3-2">§2 Z=X+Y的分布</h3>
+
+<div class="note"><b>卷积的直觉</b>：两个独立随机变量之和的分布，就是把它们的密度函数"滑过去"叠加。f_Z(z)=∫f_X(x)f_Y(z-x)dx——对所有x，看X=x且Y=z-x的贡献，加起来。</div>
+
+<div class="formula">卷积公式: f_Z(z)=∫f_X(x)f_Y(z-x)dx。Z=max: F_Z(z)=F_X(z)F_Y(z)。</div>
+
+
+
+<h2 id="p4">第四章 数字特征</h2>
+
+<h3 id="p4-1">§1 数学期望</h3>
+
+<div class="def" data-label="1.1 定义">连续型E(X)=∫_{-∞}^{+∞}x·f(x)dx。离散型E(X)=∑x_k·p_k。期望是随机变量的"重心"——所有可能取值按其概率加权平均的结果。期望刻画了分布的集中趋势。</div>
+
+<div class="thm">期望性质：E(c)=c；E(aX+b)=aE(X)+b；E(X+Y)=E(X)+E(Y)恒成立；若X,Y独立，E(XY)=E(X)E(Y)。注意：E(XY)=E(X)E(Y)不要求X,Y独立，只要不相关即可。</div><div class="formula">E(X)=∫xf(x)dx(连续)或∑x_k·p_k(离散)。E(aX+b)=aE(X)+b。</div>
+
+<h3 id="p4-2">§2 方差</h3>
+
+<div class="note"><b>方差 vs 标准差</b>：方差用平方度量（量纲是原单位的平方），标准差=√方差，量纲恢复为原单位。说"身高的标准差是6cm"比说"身高的方差是36cm^2"更直观。</div>
+
+<div class="def" data-label="2.1">D(X)=E[(X-E(X))^2]=E(X^2)-[E(X)]^2。方差度量随机变量取值偏离期望的程度，越大越分散。标准差σ(X)=√D(X)与X同量纲。</div>
+
+<div class="thm">方差性质：D(c)=0；D(aX+b)=a^2D(X)；若X,Y独立，D(X±Y)=D(X)+D(Y)；若X,Y不独立，D(X±Y)=D(X)+D(Y)±2Cov(X,Y)。</div><div class="formula">D(X)=E(X^2)-[E(X)]^2。σ=√D。D(aX+b)=a^2·D(X)。</div>
+
+<h3 id="p4-3">§3 协方差与相关系数</h3>
+
+<div class="note"><b>协方差的直观理解</b>：Cov>0表示"你大我也大"（正相关，如身高与体重）；Cov<0表示"你大我反而小"（负相关，如油价与航空股价）；Cov≈0表示"你大你大吧，跟我没关系"。相关系数ρ是去量纲的协方差，在-1到1之间。ρ=0仅表示无线性关系——可能存在完美的非线性关系（如y=x^2）而ρ=0。</div>
+
+<div class="formula">Cov(X,Y)=E(XY)-E(X)E(Y)。ρ=Cov/√(D(X)D(Y)),-1≤ρ≤1。</div>
+
+<div class="note">协方差矩阵Σ是理解多元统计的核心。它是实对称半正定矩阵（<b>线代</b>），可对角化。特征值代表各主成分的方差——最大特征值对应的特征向量就是第一主成分（PCA原理）。</div>
+
+<div class="example"><b>例</b> 已知D(X)=4,D(Y)=9,Cov(X,Y)=3。求ρ_{XY}。解：ρ=3/√(4×9)=3/6=0.5，表示中等正相关。</div>
+
+<div class="formula">Cov(X,Y)=E(XY)-E(X)E(Y)。ρ=Cov/√(D(X)D(Y)),-1≤ρ≤1。独立⇒不相关,反之不一定!</div>
+
+<h3 id="p4-4">§4 协方差矩阵</h3>
+
+<div class="note"><b>协方差矩阵的用途</b>：主成分分析(PCA)就是对协方差矩阵做特征分解，找到数据方差最大的方向。这在机器学习中用于降维——把高维数据"压扁"到最重要的几个方向上。</div>
+
+<div class="def">Σ=(Cov(X_i,X_j))_{n×n}是实对称半正定矩阵。马氏距离d^2=(x-μ)^T·Σ^{-1}·(x-μ)。</div>
+
+
+
+<h2 id="p5">第五章 大数定律与中心极限定理</h2>
+
+<h3 id="p5-1">§1 大数定律</h3>
+
+<div class="note"><b>大数定律的生活含义</b>：你抛一次硬币可能全是正面，但抛一万次，正面比例一定非常接近0.5。大数定律保证：样本量越大，样本均值越接近总体均值。这是保险精算和问卷调查的理论基础。</div>
+
+<div class="thm">切比雪夫不等式: P(|X-EX|≥ε)≤D(X)/ε^2。伯努利: 频率→p(依概率)。</div>
+
+<h3 id="p5-2">§2 中心极限定理</h3>
+
+<div class="note"><b>中心极限定理的意义</b>：这是概率论最重要的定理之一。它告诉我们——不管单个随机变量服从什么分布（均匀、指数、二项...），只要样本量足够大，它们的和（或平均值）就近似服从正态分布。这就是为什么正态分布在统计学中占据中心地位。</div>
+
+<div class="thm">X_i i.i.d.,E=μ,D=σ^2，则(∑X_i-nμ)/(√n·σ) →^d N(0,1)。</div>
+
+<div class="example"><b>例</b> 掷硬币100次，求45-55次正面的概率。B(100,0.5)≈N(50,25)。P(45≤X≤55)≈Φ(1.1)-Φ(-1.1)=0.7286。</div>
+
+<div class="example"><b>例</b> 掷硬币100次，求正面次数在45到55之间的概率。解：X~B(100,0.5), E=50,D=25。正态近似：P(45≤X≤55)≈Φ((55.5-50)/5)-Φ((44.5-50)/5)=Φ(1.1)-Φ(-1.1)=0.8643-0.1357=0.7286。精确二项概率≈0.7288，误差仅0.0002。</div>
+
+<div class="thm">(∑X_i-nμ)/(√n·σ)→^d N(0,1)。B(n,p)≈N(np,np(1-p))(n大时)。</div>
+
+
+
+<h2 id="p6">第六章 样本及抽样分布</h2>
+
+<h3 id="p6-1">§1 统计量</h3>
+
+<div class="note"><b>为什么分母用n-1而不是n？</b>样本方差S^2除以n-1是为了得到总体方差的无偏估计。直觉：用X̄代替μ丢失了一个自由度（X̄本身由数据决定），所以要"补偿"——这就是自由度=ν=n-1的来源。</div>
+
+<div class="def" data-label="1.1 总体与样本">所研究对象的全体称为<b>总体</b>，组成总体的每个元素称为<b>个体</b>。从总体中抽取的部分个体称为<b>样本</b>。样本是独立同分布(i.i.d.)的随机变量。</div>
+
+<div class="def" data-label="1.2 统计量">不含任何未知参数的样本函数称为<b>统计量</b>。常用：样本均值X̄=(1/n)∑X_i；样本方差S^2=[1/(n-1)]∑(X_i-X̄)^2；样本k阶矩A_k=(1/n)∑X_i^k；次序统计量X_(1)≤X_(2)≤…≤X_(n)。</div><div class="def">X̄=∑X_i/n, S^2=Σ(X_i-X̄)^2/(n-1)。统计量不含未知参数。</div>
+
+<h3 id="p6-2">§2 三大抽样分布</h3>
+
+<div class="note"><b>三大分布的用途</b>：χ^2用于分类数据的拟合检验；t分布用于小样本的均值推断（比正态分布更"厚尾"，留了更多余地）；F分布用于比较两个方差。</div>
+
+<div class="formula">χ^2(n): 正态平方和。t(n): N(0,1)/√(χ^2/n)。F(n1,n2): χ^2之比。(n-1)S^2/σ^2~χ^2(n-1)。(X̄-μ)/(S/√n)~t(n-1)。</div>
+
+
+
+<h2 id="p7">第七章 参数估计</h2>
+
+<h3 id="p7-1">§1 点估计</h3>
+
+<div class="note"><b>矩估计 vs 最大似然估计</b>：矩估计的思想很简单——"样本均值≈总体均值"、"样本方差≈总体方差"，直接替换解出参数。MLE的思想更深刻——"选那个让已观察到数据出现概率最大的参数值"。MLE在大样本下性质更好（有效、相合），但计算可能更复杂。</div>
+
+<div class="formula">矩估计: μ̂=X̄。MLE: θ̂=argmax ∏f(x_i;θ)。</div>
+
+<div class="def" data-label="1.1 估计量评价标准">① 无偏性：E(θ̂)=θ。② 有效性：D(θ̂_1)＜D(θ̂_2)则θ̂_1更有效。③ 相合性：n→∞时θ̂→θ（依概率）。MLE具有相合性和渐近有效性，但不一定无偏。</div>
+
+<div class="example"><b>例</b> X~N(μ,σ^2)，求μ和σ^2的MLE。解：L=(2πσ^2)^{-n/2}·e^{-∑(X_i-μ)^2/(2σ^2)}。取对数求导得μ̂=X̄, σ̂^2=(1/n)∑(X_i-X̄)^2。注意σ̂^2不是无偏估计，无偏估计为S^2=(1/(n-1))∑(X_i-X̄)^2。</div>
+
+<div class="formula">矩估计: μ̂=X̄。MLE: θ̂=argmax ∏f(x_i;θ)。</div>
+
+<h3 id="p7-2">§2 区间估计</h3>
+
+<div class="note"><b>点估计 vs 区间估计</b>：点估计说"平均身高是170"，区间估计说"平均身高在168-172之间（95%置信度）"。后者诚实得多——它告诉你估计的不确定性有多大。样本量越大，区间越窄。</div>
+
+<div class="formula">σ已知: X̄±z_{α/2}·σ/√n。σ未知: X̄±t_{α/2}(n-1)·S/√n。</div>
+
+
+
+<h2 id="p8">第八章 假设检验</h2>
+
+<h3 id="p8-1">§1 基本概念</h3>
+
+<div class="note"><b>假设检验的类比——法庭审判</b>：H_0="被告无罪"（原假设），H_1="被告有罪"。α=冤枉好人的概率（第一类错误），β=放过坏人的概率（第二类错误）。法律强调"疑罪从无"——严格控制α（宁可放过坏人，不能冤枉好人）。统计学中通常取α=0.05，类似"排除合理怀疑"的标准。</div>
+
+<div class="def">H0 vs H1。α=显著性水平(通常0.05)。p值＜α时拒绝H0。</div>
+
+<div class="def" data-label="1.1 假设检验">对总体的分布形式或分布参数作出某种假设H_0（原假设/零假设），根据样本判断是接受还是拒绝H_0。与H_0对立的是<b>备择假设</b>H_1。</div>
+
+<div class="def" data-label="1.2 两类错误">第一类错误（弃真）：H_0为真时被拒绝，概率α=显著性水平。第二类错误（取伪）：H_0为假时被接受，概率β。1-β称为检验功效。减小α会增大β，通常控制α在0.01/0.05/0.10等水平。</div>
+
+<div class="def" data-label="1.3 p值">p值=P(观察到比当前更极端的结果|H_0为真)。p值＜α时拒绝H_0。p值越小，拒绝H_0的证据越强。</div>
+
+<div class="def">H0 vs H1。α=P(拒H0|H0真)。p值: H0下更极端结果的概率。</div>
+
+<h3 id="p8-2">§2 单个正态总体均值检验</h3>
+
+<div class="example"><b>例</b> 某厂灯泡标称寿命1600小时。抽检25只，X̄=1570,S=120。问是否有显著差异(α=0.05)？解：T=(1570-1600)/(120/5)=-1.25。|T|=1.25＜t_{0.025}(24)=2.064。不拒绝H0——现有数据不足以断言灯泡寿命不符合标称。</div>
+
+<div class="formula">σ已知→Z检验: Z=(X̄-μ0)/(σ/√n)。σ未知→t检验: T=(X̄-μ0)/(S/√n)~t(n-1)。</div>
+
+<h3 id="p8-3">§3 两个正态总体检验</h3>
+
+<div class="note"><b>应用场景</b>：新药vs安慰剂效果对比、A班vsB班成绩对比、新工艺vs旧工艺质量对比——这些都是两总体均值差的t检验。</div>
+
+<div class="formula">均值差(等方差): T=(X̄-Ȳ)/(Sw√(1/n1+1/n2))~t(n1+n2-2)。方差比: F=S1^2/S2^2~F。</div>
+
+<h3 id="p8-4">§4 分布拟合检验</h3>
+
+<div class="note"><b>χ^2拟合检验的思想</b>：如果数据真的来自假设的分布，那么观察频数O_i应该接近理论频数E_i。∑(O-E)^2/E衡量"差多少"——太大则拒绝假设。</div>
+
+<div class="formula">χ^2=∑(O_i-E_i)^2/E_i,检验数据是否符合某分布。</div>
+
+
+
+
+
+
+
+</div>
+
+</main>
+
+
+
+
+
+<button id="searchBtn" style="position:fixed;top:16px;right:16px;z-index:99999;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);color:var(--hi);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center" title="搜索" onclick="var s=document.getElementById("searchBar");if(s.style.display=="none"){s.style.display="block";document.getElementById("search").focus()}else{s.style.display="none"}">
+
+<div id="notationBtn" style="position:fixed;bottom:30px;left:30px;z-index:9999;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:var(--gold);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:bold" title="符号说明" onclick="var r=document.getElementById('notationRef');r.style.display=r.style.display=='none'?'block':'none'">?</div>
+
+<div id="notationRef" style="display:none;position:fixed;bottom:80px;left:30px;z-index:9999;max-width:400px;max-height:70vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:12px;color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,.5)">
+
+<b style="color:var(--gold)">📝 符号速查（全）</b>
+
+<span style="font-size:10px;color:var(--dim)">点击?按钮关闭 | 往下滚动查看更多</span><br><br>
+
+
+
+<b style="color:#55b0e0">▸ 集合与逻辑</b><br>
+
+x∈A   x属于集合A<br>
+
+x∉A   x不属于A<br>
+
+A⊂B   A是B的子集<br>
+
+A∪B   并集（A或B中的元素）<br>
+
+A∩B   交集（A和B共同元素）<br>
+
+A\B   差集（在A但不在B）<br>
+
+∅     空集<br>
+
+∀     任意/所有  ∀x>0=对任意正数x<br>
+
+∃     存在  ∃x=存在某个x<br>
+
+⇒     推出/那么<br>
+
+⇔     等价/当且仅当<br>
+
+{x|P(x)} 满足条件P的x的集合<br>
+
+(a,b) 开区间 a<x<b<br>
+
+[a,b] 闭区间 a≤x≤b<br>
+
+U(a,δ) a的δ邻域<br><br>
+
+
+
+<b style="color:#55b0e0">▸ 希腊字母</b><br>
+
+α alpha   β beta   γ gamma<br>
+
+δ delta(小正数)   ε epsilon(任意小正数)<br>
+
+θ theta(角度)   λ lambda(特征值)<br>
+
+μ mu(总体均值)   ξ xi(中间点)<br>
+
+π pi(3.14159…)   ρ rho(相关系数)<br>
+
+σ sigma(总体标准差)   τ tau(逆序数)<br>
+
+φ phi(角度)   Φ Phi(标准正态分布函数)<br>
+
+ω omega(角频率)   Σ Sigma(求和/协方差矩阵)<br>
+
+∞ 无穷大<br><br>
+
+
+
+<b style="color:#e8b450">▸ 极限与微积分</b><br>
+
+lim  极限  lim_{x→a}f(x)=x趋近a时f(x)的极限<br>
+
+→    趋近于  x→0=x趋近0<br>
+
+f'(x)  一阶导数  f''(x)二阶导数  f^{(n)} n阶导数<br>
+
+dy/dx  y对x的导数(莱布尼茨记法)<br>
+
+∂f/∂x f对x的偏导数(固定其他变量)<br>
+
+∇f   梯度(陡峭方向)  ∇·F 散度  ∇×F 旋度<br>
+
+∫fdx 不定积分(原函数族)  ∫_a^b 定积分<br>
+
+∬    二重积分  ∭ 三重积分<br>
+
+∮    闭曲线积分  ∯ 闭曲面积分<br>
+
+dx    微分(无穷小增量)  dy=f'(x)dx<br>
+
+o(x^n) 高阶无穷小(比x^n更快趋近0)<br><br>
+
+
+
+<b style="color:#e8b450">▸ 线性代数</b><br>
+
+a_{ij}  第i行第j列的元素<br>
+
+A=(a_{ij})_{m×n}  m行n列矩阵<br>
+
+A^T  转置(行列互换)  |A|或det(A) 行列式<br>
+
+A^{-1}  逆矩阵  A^* 伴随矩阵<br>
+
+I或E  单位矩阵(主对角1其余0)<br>
+
+O    零矩阵(全0)  diag(d1,…,dn) 对角矩阵<br>
+
+r(A) 矩阵的秩(独立维度数)  tr(A) 迹<br>
+
+Ax=b  线性方程组(A系数矩阵,x未知向量,b常数项)<br>
+
+Ax=0  齐次方程组  Ax=λx 特征方程<br>
+
+P^{-1}AP=B  A与B相似<br><br>
+
+
+
+<b style="color:#a070e0">▸ 概率论</b><br>
+
+P(A)  事件A的概率(0~1之间)<br>
+
+P(B|A)  条件概率(A发生下B的概率)<br>
+
+|S|    样本空间样本点数<br>
+
+P_n^r  排列数  C_n^r或(n r) 组合数<br>
+
+X~B(n,p)  X服从二项分布<br>
+
+X~N(μ,σ^2) X服从正态分布<br>
+
+X~π(λ) X服从泊松分布<br>
+
+X~U(a,b) X服从均匀分布<br>
+
+X~E(λ) X服从指数分布<br>
+
+f(x)  概率密度函数  F(x)分布函数<br>
+
+E(X)  数学期望(均值)  D(X)方差<br>
+
+Cov(X,Y) 协方差  ρ 相关系数<br>
+
+X̄  样本均值  S^2 样本方差<br>
+
+θ̂  参数θ的估计值  θ̂_{MLE} 最大似然估计<br>
+
+H_0  原假设  H_1 备择假设<br>
+
+α    显著性水平  p值  检验p值<br>
+
+z_α  标准正态上α分位点<br>
+
+t_α(n) t分布上α分位点<br>
+
+χ^2_α(n) 卡方分布上α分位点<br>
+
+Φ(z)  标准正态分布函数值<br><br>
+
+
+
+<b style="color:#4dc878">▸ 其他常用符号</b><br>
+
+n!   n的阶乘=1×2×…×n<br>
+
+|x|  x的绝对值<br>
+
+√    平方根<br>
+
+e    自然常数≈2.71828<br>
+
+ln   自然对数(以e为底)<br>
+
+log_a 以a为底的对数<br>
+
+sin/cos/tan 三角函数<br>
+
+arcsin/arctan 反三角函数<br>
+
+Re(z) 复数z的实部  Im(z) 虚部<br>
+
+i    虚数单位 i^2=-1<br>
+
+|v|  向量的模(长度)<br>
+
+v·w  向量点积(内积)  v×w 向量叉积(外积)<br>
+
+R^n  n维实数空间<br>
+
+C[a,b] [a,b]上的连续函数集合<br>
+
+D(a,b) (a,b)上的可导函数集合<br>
+
+
+
+<b>通用</b>: ∑求和 ∏连乘 ∀任意 ∃存在 ∈属于 ⊂子集 ⇒推出 ⇔等价 {x|P}集合 n!阶乘 C_n^k组合<br>
+
+<b>极限/微积分</b>: lim极限 →趋近 ε小正数 δ依赖ε ξ中间点 ∫积分 dy/dx导数 ∂偏导 ∇梯度<br>
+
+<b>线代</b>: a_{ij}第i行j列 A^T转置 |A|行列式 A^{-1}逆 r(A)秩 λ特征值 tr(A)迹<br>
+
+<b>概率</b>: P(A)概率 P(B|A)条件概率 X~分布 f(x)密度 F(x)分布函数 E(X)期望 D(X)方差 X̄样本均值 S^2样本方差 α显著性水平 p值 Φ标准正态
+
+</div>
+
+</body>
+
+
+
+<div style="height:10px"></div>
+
+
+
+<h2 style="margin-top:30px;padding-top:10px" id="l1"><p style="color:var(--dim);margin-top:40px;text-align:center;padding:30px;border-top:1px solid var(--border)">大学数学知识库 v3 · 完整版<br>高数12章49节 + 线代6章 + 概率8章<br>同济七版 + 同济六版 + 浙大盛骤五版</p>
+
+
+
